@@ -1,5 +1,9 @@
 # Why We Use A Wrapper
 
+> Read the [Wiki Home](Home.md) for more details.
+
+Related pages: [How A Request Works](How-A-Request-Works.md), [How The Database Step Works](How-The-Database-Step-Works.md)
+
 This page explains the wrapper idea in simple terms.
 
 ## Problem

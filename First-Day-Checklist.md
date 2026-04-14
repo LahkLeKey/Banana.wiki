@@ -1,5 +1,9 @@
 # First Day Checklist
 
+> Read the [Wiki Home](Home.md) for more details.
+
+Related pages: [Build, Run, and Test Commands](Build-Run-Test-Commands.md), [How A Request Works](How-A-Request-Works.md)
+
 Use this page as a practical setup guide.
 
 ## Step 1: Learn The Map
@@ -9,15 +13,18 @@ Read these pages in order:
 1. [How-A-Request-Works.md](How-A-Request-Works.md)
 2. [Why-We-Use-A-Wrapper.md](Why-We-Use-A-Wrapper.md)
 3. [How-The-Database-Step-Works.md](How-The-Database-Step-Works.md)
+4. [Architecture-Diagrams.md](Architecture-Diagrams.md)
+5. [Repository-Layout.md](Repository-Layout.md)
+6. [Build-Run-Test-Commands.md](Build-Run-Test-Commands.md)
 
 ## Step 2: Follow One Request In Code
 
 Open these folders/files in this exact order:
 
-1. src/api/Controllers
-2. src/api/Services
-3. src/api/Pipeline
-4. src/api/NativeInterop
+1. src/c-sharp/asp.net/Controllers
+2. src/c-sharp/asp.net/Services
+3. src/c-sharp/asp.net/Pipeline
+4. src/c-sharp/asp.net/NativeInterop
 5. src/native/wrapper
 6. src/native/core
 7. src/native/dal

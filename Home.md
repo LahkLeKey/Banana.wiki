@@ -8,6 +8,10 @@ Use this reading order:
 2. [How-A-Request-Works.md](How-A-Request-Works.md)
 3. [Why-We-Use-A-Wrapper.md](Why-We-Use-A-Wrapper.md)
 4. [How-The-Database-Step-Works.md](How-The-Database-Step-Works.md)
+5. [Architecture-Diagrams.md](Architecture-Diagrams.md)
+6. [Repository-Layout.md](Repository-Layout.md)
+7. [Build-Run-Test-Commands.md](Build-Run-Test-Commands.md)
+8. [CI-Compose-Notes.md](CI-Compose-Notes.md)
 
 ## What This Project Does
 
