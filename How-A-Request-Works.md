@@ -6,32 +6,42 @@ Related pages: [Why We Use A Wrapper](Why-We-Use-A-Wrapper.md), [How The Databas
 
 This page answers one question:
 
-What happens after someone calls /banana?
+What happens after someone calls an API route?
 
 ## Short Answer
 
-The API receives input, runs a fixed list of steps, calls native code through one wrapper, and returns a response.
+The API receives input, calls a route-specific service path, and returns JSON. The banana calculation route uses the full pipeline. Batch and ripeness routes call the same native client through dedicated services.
 
-## Full Walkthrough
+## Route Inventory
 
-1. The request reaches BananaController.
-2. BananaController calls BananaService.
-3. BananaService sends data into the pipeline.
-4. The pipeline runs steps in order:
-  - validation
-  - database step
-  - native calculation
-  - post processing
-  - audit logging
-5. Native calls go through wrapper exports only.
-6. Wrapper code uses core and dal internally.
-7. The API returns the final banana response.
+- `GET /banana`: calculation route with pipeline + DB stage + native calculation.
+- `POST /batches/create` and `GET /batches/{id}/status`: batch management route through `BatchService`.
+- `POST /ripeness/predict`: ripeness prediction route through `RipenessService`.
+
+## Full Walkthrough For GET /banana
+
+1. Request reaches `BananaController`.
+2. `BananaController` calls `BananaService.Calculate`.
+3. `BananaService` creates `PipelineContext` and calls `PipelineExecutor<PipelineContext>`.
+4. Pipeline steps execute in order:
+   - `ValidationStep`
+   - `DatabaseAccessStep`
+   - `NativeCalculationStep`
+   - `PostProcessingStep`
+   - `AuditStep`
+5. `DatabaseAccessStep` runs the configured DB client through `IDataAccessPipelineClient`.
+6. `NativeCalculationStep` calls `INativeBananaClient`.
+7. `BananaController` writes DB metadata headers:
+   - `X-Banana-Db-Contract`
+   - `X-Banana-Db-Source`
+   - `X-Banana-Db-RowCount`
+8. API returns `BananaResponse`.
 
 ```mermaid
 flowchart TD
-  A[HTTP GET /banana] --> B[BananaController]
+  A[GET /banana] --> B[BananaController]
   B --> C[BananaService]
-  C --> D[PipelineExecutor<PipelineContext>]
+  C --> D[PipelineExecutor]
   D --> E[ValidationStep]
   E --> F[DatabaseAccessStep]
   F --> G[NativeCalculationStep]
@@ -44,31 +54,42 @@ flowchart TD
 
   G --> M[INativeBananaClient]
   M --> N[NativeBananaClient]
-  N --> O[NativeMethods / wrapper DLL]
-  O --> P[src/native/core]
-  O --> Q[src/native/dal]
+  N --> O[NativeMethods wrapper ABI]
+  O --> P[src/native/core/domain]
+  O --> Q[src/native/core/dal/domain]
 ```
 
-## Database Modes
+## Batch And Ripeness Paths
 
-- NativeDal: uses native dal implementation.
-- ManagedNpgsql: uses managed C# implementation.
+`BatchController` and `RipenessController` do not execute `PipelineExecutor` today.
 
-Both modes use the same interface, so the rest of the pipeline does not need to change.
+They call service classes directly:
+
+- `BatchService` calls native batch lifecycle operations (`CreateBatch`, `GetBatchStatus`).
+- `RipenessService` validates telemetry input and calls `PredictBatchRipeness`.
+- Both go through `INativeBananaClient` and wrapper exports.
+
+## Database Modes For GET /banana
+
+- `NativeDal`: uses wrapper DB projection path.
+- `ManagedNpgsql`: uses managed Npgsql query path.
+
+Both modes share `IDataAccessPipelineClient`, so the rest of the pipeline stays unchanged.
 
 ## Important Rules
 
 - Managed code does not call native internals directly.
 - Wrapper owns native memory allocation and free behavior.
-- Core and dal are internal native modules.
-- This keeps refactors safer.
+- Core domain and DAL domain are internal native modules.
+- Keep `BANANA_NATIVE_PATH` explicit for local API runs.
 
 ## Where To Debug
 
-- Wrong HTTP response: start in controller/service/pipeline.
-- Native loading issue: check NativeLibraryResolver and BANANA_NATIVE_PATH.
-- DB issue: confirm mode and connection settings.
-- Native behavior mismatch: inspect wrapper, then core/dal.
+- Wrong `/banana` response: start in controller, service, and pipeline steps.
+- Batch or ripeness route issue: start in `BatchService` or `RipenessService`.
+- Native loading issue: check `NativeLibraryResolver` and `BANANA_NATIVE_PATH`.
+- DB issue: confirm `DbAccess:Mode`, `BANANA_PG_CONNECTION`, and connection-string settings.
+- Native behavior mismatch: inspect wrapper exports first, then native core modules.
 
 ## Read Next
 

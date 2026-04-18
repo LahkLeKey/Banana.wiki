@@ -10,31 +10,72 @@ This page centralizes the system and request-flow diagrams.
 
 ```mermaid
 flowchart LR
-  Legacy[Legacy C logic] --> Wrapper[C wrapper ABI boundary]
-  Wrapper --> Api[C# .NET 8 Web API via P/Invoke]
-  Wrapper --> Node[Optional Node/Electron ffi-napi bridge]
-  Api --> Client[REST clients]
-  Api --> ManagedDb[Managed PostgreSQL via Npgsql]
-  Wrapper --> NativeDb[Legacy native PostgreSQL path]
-  HookDefault[Native test hooks default no-op] -.linked in runtime build.-> Wrapper
-  HookEnv[Native test hooks env forced-paths] -.linked in native test build.-> Wrapper
+  Client[REST Clients] --> Api[ASP.NET API]
+  React[React App] --> Api
+  Electron[Electron Smoke App] --> Api
+
+  Api --> Service[Controllers and Services]
+  Service --> Pipeline[Pipeline Executor for GET /banana]
+  Service --> Interop[Native Interop Client]
+  Pipeline --> DataAccess[Data Access Step]
+  Pipeline --> Interop
+
+  DataAccess --> Managed[Managed Npgsql Path]
+  DataAccess --> NativeDbPath[Native DAL Path]
+
+  Interop --> Wrapper[Native Wrapper ABI]
+  NativeDbPath --> Wrapper
+
+  Wrapper --> CoreDomain[Native Core Domain]
+  Wrapper --> CoreDal[Native Core DAL Domain]
+
+  CoreDal --> Postgres[(PostgreSQL)]
+  Managed --> Postgres
+
+  Guidance[.github Agents, Skills, Prompts] -.workflow guidance.-> Service
 ```
 
-## Pipeline Request Flow
+## HTTP Route Flow
 
 ```mermaid
 flowchart TD
-  A[BananaController] --> B[BananaService]
-  B --> C[PipelineExecutor PipelineContext]
-  C --> D[ValidationStep]
-  D --> E[DatabaseAccessStep]
-  E --> F[NativeCalculationStep]
-  F --> G[PostProcessingStep]
-  G --> H[AuditStep]
+  A[GET /banana] --> B[BananaController]
+  B --> C[BananaService]
+  C --> D[PipelineExecutor]
+  D --> E[ValidationStep]
+  E --> F[DatabaseAccessStep]
+  F --> G[NativeCalculationStep]
+  G --> H[PostProcessingStep]
+  H --> I[AuditStep]
 
-  E --> I[IDataAccessPipelineClient]
-  I --> J[NativeDalDbDataAccessClient]
-  I --> K[ManagedNpgsqlDataAccessClient]
-  J --> L[Native wrapper DB export]
-  K --> M[Npgsql]
+  J[POST /batches/create] --> K[BatchController]
+  K --> L[BatchService]
+  L --> M[INativeBananaClient]
+
+  N[GET /batches/{id}/status] --> K
+
+  O[POST /ripeness/predict] --> P[RipenessController]
+  P --> Q[RipenessService]
+  Q --> M
+
+  G --> M
+  M --> R[NativeMethods]
+  R --> S[banana_wrapper exports]
+```
+
+## Native Domain Composition
+
+```mermaid
+flowchart TB
+  Wrapper[Wrapper Modules] --> Profile[banana_profile and projections]
+  Wrapper --> Processing[banana_processing]
+  Wrapper --> SupplyChain[banana_supply_chain]
+  Wrapper --> Logistics[banana_logistics]
+  Wrapper --> Ripeness[banana_ripeness]
+
+  Profile --> DalProfile[core dal profile projection]
+  Processing --> CoreProcessing[core domain processing]
+  SupplyChain --> CoreSupplyChain[core domain supply chain]
+  Logistics --> CoreLogistics[core domain logistics]
+  Ripeness --> CoreLifecycle[core domain lifecycle and ripeness]
 ```
