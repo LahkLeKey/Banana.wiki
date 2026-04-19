@@ -60,7 +60,7 @@ flowchart TD
   K --> L[BatchService]
   L --> M[INativeBananaClient]
 
-  N[GET /batches/{id}/status] --> K
+  N["GET /batches/{id}/status"] --> K
 
   O[POST /ripeness/predict] --> P[RipenessController]
   P --> Q[RipenessService]
