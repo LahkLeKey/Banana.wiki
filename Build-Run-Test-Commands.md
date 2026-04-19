@@ -2,7 +2,7 @@
 
 > Read the [Wiki Home](Home.md) for more details.
 
-Related pages: [First Day Checklist](First-Day-Checklist.md), [CI and Compose Notes](CI-Compose-Notes.md)
+Related pages: [First Day Checklist](First-Day-Checklist.md), [CI and Compose Notes](CI-Compose-Notes.md), [WSL2 Mobile Runtime Channels](WSL2-Mobile-Runtime-Channels.md)
 
 This page contains the command snippets used for local development and CI parity.
 
@@ -58,7 +58,7 @@ Swagger URLs:
 
 ## Docker Compose Orchestration
 
-Run full apps stack (API + React + Electron smoke deps):
+Run full apps stack (API + React + React Native web + DB/native-build dependencies):
 
 ```bash
 bash scripts/compose-apps.sh
@@ -87,6 +87,32 @@ Run runtime API-only profile:
 ```bash
 bash scripts/compose-runtime.sh
 ```
+
+## One-Click WSL2 Channel Launchers
+
+Desktop channel launcher (Windows shell):
+
+```bash
+bash -lc 'set -eo pipefail; scripts/launch-container-channels-with-wsl2-electron.sh'
+```
+
+Mobile channel launcher (Windows shell):
+
+```bash
+bash -lc 'set -eo pipefail; scripts/launch-container-channels-with-wsl2-mobile.sh'
+```
+
+Direct Ubuntu launchers (inside WSL):
+
+```bash
+scripts/compose-electron-desktop-wsl2.sh
+scripts/compose-mobile-emulators-wsl2.sh
+```
+
+Important platform notes:
+
+- Android emulator on Ubuntu WSL2 is supported when Android SDK tools and an AVD are installed in the distro.
+- Apple iOS Simulator does not run on Ubuntu; the mobile launcher uses an iOS-style web preview fallback.
 
 ## Frontend And Electron
 

@@ -1,6 +1,6 @@
 # Start Here
 
-This wiki is aligned with main merge commit `1d3da49c41dd5531ecb0dcde142f7509c23ab430`.
+This wiki is aligned with the current Banana workspace contracts, including WSL2 desktop and mobile runtime channels.
 
 Use this reading order:
 
@@ -10,9 +10,10 @@ Use this reading order:
 4. [Architecture-Diagrams.md](Architecture-Diagrams.md)
 5. [Repository-Layout.md](Repository-Layout.md)
 6. [Build-Run-Test-Commands.md](Build-Run-Test-Commands.md)
-7. [CI-Compose-Notes.md](CI-Compose-Notes.md)
-8. [Why-We-Use-A-Wrapper.md](Why-We-Use-A-Wrapper.md)
-9. [AI-Customization-Map.md](AI-Customization-Map.md)
+7. [WSL2-Mobile-Runtime-Channels.md](WSL2-Mobile-Runtime-Channels.md)
+8. [CI-Compose-Notes.md](CI-Compose-Notes.md)
+9. [Why-We-Use-A-Wrapper.md](Why-We-Use-A-Wrapper.md)
+10. [AI-Customization-Map.md](AI-Customization-Map.md)
 
 ## What This Project Does
 
@@ -21,6 +22,7 @@ Use this reading order:
 - It uses native C through a stable wrapper ABI and calls that ABI from both ASP.NET and Electron smoke flows.
 - It supports two database paths for the banana profile projection contract: `NativeDal` and `ManagedNpgsql`.
 - It organizes native code by domain under `src/native/core/domain`, `src/native/core/dal/domain`, and wrapper adapters in `src/native/wrapper`.
+- It provides one-click WSL2 launchers for desktop and mobile channels, with Android emulator support on Ubuntu WSLg and iOS web-preview fallback.
 
 ## If You Only Have 10 Minutes
 

@@ -4,14 +4,19 @@
 
 Related pages: [First Day Checklist](First-Day-Checklist.md), [Architecture Diagrams](Architecture-Diagrams.md)
 
-This page shows the high-level project layout after the domain and AI customization merge.
+This page shows the current high-level project layout.
 
 ```text
 .github/
   agents/
+    mobile-runtime-agent.agent.md
   instructions/
+    mobile-runtime.instructions.md
   prompts/
+    implement-banana-mobile-runtime-change.prompt.md
+    debug-banana-mobile-runtime.prompt.md
   skills/
+    banana-mobile-runtime/
 
 docs/
   developer-onboarding.md
@@ -44,6 +49,7 @@ src/
     react/
       src/
     electron/
+    react-native/
 
 tests/
   native/
@@ -51,6 +57,8 @@ tests/
   integration/
 
 scripts/
+  launch-container-channels-with-wsl2-mobile.sh
+  compose-mobile-emulators-wsl2.sh
 docker/
 
 .wiki/
@@ -60,6 +68,7 @@ docker/
   How-The-Database-Step-Works.md
   Architecture-Diagrams.md
   Build-Run-Test-Commands.md
+  WSL2-Mobile-Runtime-Channels.md
   CI-Compose-Notes.md
   Why-We-Use-A-Wrapper.md
   AI-Customization-Map.md
@@ -70,3 +79,4 @@ docker/
 - `.wiki` is a separate git repository that tracks project wiki pages.
 - Native code no longer uses a top-level `src/native/dal` folder. DAL now lives under `src/native/core/dal`.
 - The AI customization layer in `.github` is first-class project infrastructure, not optional side docs.
+- Mobile runtime channels are launched from Windows into Ubuntu WSL2; Android emulator is supported on Ubuntu, while iOS uses web-preview fallback on Ubuntu.

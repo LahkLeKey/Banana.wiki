@@ -12,7 +12,15 @@ This page centralizes the system and request-flow diagrams.
 flowchart LR
   Client[REST Clients] --> Api[ASP.NET API]
   React[React App] --> Api
+  ReactNativeWeb[React Native Web App] --> Api
   Electron[Electron Smoke App] --> Api
+
+  WindowsLauncher[Windows Launch Profiles] --> WslDesktop[scripts/launch-container-channels-with-wsl2-electron.sh]
+  WindowsLauncher --> WslMobile[scripts/launch-container-channels-with-wsl2-mobile.sh]
+  WslDesktop --> UbuntuDesktop[scripts/compose-electron-desktop-wsl2.sh]
+  WslMobile --> UbuntuMobile[scripts/compose-mobile-emulators-wsl2.sh]
+  UbuntuMobile --> AndroidEmulator[Android Emulator via WSLg]
+  UbuntuMobile --> IosPreview[iOS Style Web Preview]
 
   Api --> Service[Controllers and Services]
   Service --> Pipeline[Pipeline Executor for GET /banana]

@@ -4,12 +4,12 @@
 
 Related pages: [Repository Layout](Repository-Layout.md), [Build, Run, and Test Commands](Build-Run-Test-Commands.md)
 
-This page summarizes the AI customization surface added and expanded in the main merge.
+This page summarizes the current AI customization surface in the repository.
 
 ## Where The Customization Lives
 
 - `.github/copilot-instructions.md`: always-on repository guidance.
-- `.github/instructions/`: file-scope standards for API, frontend, native, infra, and testing.
+- `.github/instructions/`: file-scope standards for API, frontend, native, infra, mobile runtime, and testing.
 - `.github/agents/`: helper and coordinating agents for narrow ownership.
 - `.github/skills/`: reusable procedural guidance loaded by scope.
 - `.github/prompts/`: slash prompts for plan, implement, validate, debug, and review flows.
@@ -23,7 +23,7 @@ Primary helpers:
 - API: `api-pipeline-agent`, `api-interop-agent`
 - Native: `native-core-agent`, `native-dal-agent`, `native-wrapper-agent`
 - Frontend: `react-ui-agent`, `electron-agent`
-- Delivery: `compose-runtime-agent`, `workflow-agent`
+- Delivery: `compose-runtime-agent`, `mobile-runtime-agent`, `workflow-agent`
 - Validation: `test-triage-agent`, `integration-agent`
 
 Coordinating agents:
@@ -42,6 +42,7 @@ Core skills currently used in this repo:
 - `banana-build-and-run`
 - `banana-test-and-coverage`
 - `banana-ci-debugging`
+- `banana-mobile-runtime`
 - `banana-release-readiness`
 
 ## Prompt Catalog
@@ -54,6 +55,7 @@ Common prompts:
 - `/review-banana-change`
 - `/debug-banana-ci`
 - `/debug-banana-test-failure`
+- `/debug-banana-mobile-runtime`
 
 Domain-focused implementation prompts:
 
@@ -63,6 +65,7 @@ Domain-focused implementation prompts:
 - `/implement-banana-native-wrapper-change`
 - `/implement-banana-react-ui-change`
 - `/implement-banana-compose-change`
+- `/implement-banana-mobile-runtime-change`
 - `/implement-banana-workflow-change`
 
 ## Contracts The AI Guidance Enforces
@@ -71,6 +74,7 @@ Domain-focused implementation prompts:
 - Keep `BANANA_NATIVE_PATH` explicit for local API and integration runtime.
 - Keep `BANANA_PG_CONNECTION` explicit for PostgreSQL-backed native and integration paths.
 - Keep React on Bun workflows and preserve `VITE_BANANA_API_BASE_URL`.
+- Keep WSL2 runtime contracts explicit for desktop and mobile launchers, including iOS-on-Ubuntu fallback behavior.
 
 ## When To Update This Page
 
@@ -81,3 +85,4 @@ Update this page whenever any of these change:
 - `.github/prompts/*`
 - `.github/copilot-instructions.md`
 - `.github/instructions/*`
+- `.github/ubuntu-wsl2-runtime-contract.md`

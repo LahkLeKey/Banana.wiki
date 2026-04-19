@@ -15,8 +15,9 @@ Read these pages in order:
 3. [Architecture-Diagrams.md](Architecture-Diagrams.md)
 4. [Repository-Layout.md](Repository-Layout.md)
 5. [Build-Run-Test-Commands.md](Build-Run-Test-Commands.md)
-6. [Why-We-Use-A-Wrapper.md](Why-We-Use-A-Wrapper.md)
-7. [AI-Customization-Map.md](AI-Customization-Map.md)
+6. [WSL2-Mobile-Runtime-Channels.md](WSL2-Mobile-Runtime-Channels.md)
+7. [Why-We-Use-A-Wrapper.md](Why-We-Use-A-Wrapper.md)
+8. [AI-Customization-Map.md](AI-Customization-Map.md)
 
 ## Step 2: Follow One Request In Code
 
@@ -47,6 +48,10 @@ Goal: see how one /banana request moves through the app.
 	- `GET /banana?purchases=10&multiplier=2`
 	- `POST /batches/create`
 	- `POST /ripeness/predict`
+6. Optional runtime channels:
+	- Desktop one-click launcher: `bash -lc 'set -eo pipefail; scripts/launch-container-channels-with-wsl2-electron.sh'`
+	- Mobile one-click launcher: `bash -lc 'set -eo pipefail; scripts/launch-container-channels-with-wsl2-mobile.sh'`
+	- Note: iOS Simulator is macOS-only; Ubuntu path uses iOS-style web preview fallback.
 
 ## Step 4: If Something Fails
 
@@ -55,6 +60,7 @@ Goal: see how one /banana request moves through the app.
 - DB issue in managed path: check `ConnectionStrings:DefaultConnection` and `DbAccess` options.
 - Wrong /banana output: inspect pipeline step order and metadata headers.
 - 500 response: check `ErrorHandlingMiddleware` mapping and logs.
+- Mobile launch issue: check WSLg mount, Android SDK + AVD in Ubuntu, and `http://localhost:19006` readiness.
 
 ## Step 5: First Safe Change For New Contributors
 
