@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/sprint.prompt.md -->
-<!-- source_commit: 2276920 -->
-<!-- synced_at_utc: 2026-04-23T08:21:56Z -->
+<!-- source_commit: 5efa461 -->
+<!-- synced_at_utc: 2026-04-23T08:23:30Z -->
 
 ---
 name: sprint
