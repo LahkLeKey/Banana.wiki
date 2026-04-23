@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-triage-idea-cloud.yml -->
-<!-- source_commit: 51c8505 -->
-<!-- synced_at_utc: 2026-04-23T08:13:55Z -->
+<!-- source_commit: c519544 -->
+<!-- synced_at_utc: 2026-04-23T08:14:36Z -->
 
 name: Orchestrate Triage Idea Cloud
 
