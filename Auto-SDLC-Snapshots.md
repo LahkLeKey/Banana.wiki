@@ -2,8 +2,8 @@
 
 This page is maintained by scripts/workflow-sync-wiki.sh.
 
-- Source commit: 633a56e
-- Synced at (UTC): 2026-04-23T07:39:30Z
+- Source commit: 8bd7cff
+- Synced at (UTC): 2026-04-23T07:54:09Z
 
 ## Synced Pages
 
@@ -25,6 +25,7 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 - [Auto-Prompts/implement-banana-native-wrapper-change.md](Auto-Prompts/implement-banana-native-wrapper-change.md)
 - [Auto-Prompts/implement-banana-react-ui-change.md](Auto-Prompts/implement-banana-react-ui-change.md)
 - [Auto-Prompts/implement-banana-workflow-change.md](Auto-Prompts/implement-banana-workflow-change.md)
+- [Auto-Prompts/iterate-the-backlog.md](Auto-Prompts/iterate-the-backlog.md)
 - [Auto-Prompts/plan-banana-change.md](Auto-Prompts/plan-banana-change.md)
 - [Auto-Prompts/review-banana-change.md](Auto-Prompts/review-banana-change.md)
 - [Auto-Prompts/sprint.md](Auto-Prompts/sprint.md)

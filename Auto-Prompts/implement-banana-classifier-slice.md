@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/implement-banana-classifier-slice.prompt.md -->
-<!-- source_commit: 633a56e -->
-<!-- synced_at_utc: 2026-04-23T07:39:30Z -->
+<!-- source_commit: 8bd7cff -->
+<!-- synced_at_utc: 2026-04-23T07:54:09Z -->
 
 ---
 name: implement-banana-classifier-slice
