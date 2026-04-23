@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/require-human-approval.yml -->
-<!-- source_commit: cd2bb93 -->
-<!-- synced_at_utc: 2026-04-23T06:49:42Z -->
+<!-- source_commit: 6be1637 -->
+<!-- synced_at_utc: 2026-04-23T07:03:05Z -->
 
 name: Require Human Approval (Automation PRs)
 
@@ -10,6 +10,11 @@ permissions:
   pull-requests: read
 
 on:
+  workflow_dispatch:
+    inputs:
+      pull_number:
+        description: Pull request number to evaluate when dispatched manually
+        required: true
   pull_request_target:
     types:
       - opened
@@ -33,8 +38,9 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const pullNumber = context.payload.pull_request?.number;
-            if (!pullNumber) {
+            const dispatchPullNumber = Number(context.payload.inputs?.pull_number || 0);
+            const pullNumber = context.payload.pull_request?.number || dispatchPullNumber;
+            if (!pullNumber || Number.isNaN(pullNumber)) {
               core.notice("No pull request context found for this event.");
               return;
             }

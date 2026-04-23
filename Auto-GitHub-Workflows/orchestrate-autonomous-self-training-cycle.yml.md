@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-autonomous-self-training-cycle.yml -->
-<!-- source_commit: cd2bb93 -->
-<!-- synced_at_utc: 2026-04-23T06:49:42Z -->
+<!-- source_commit: 6be1637 -->
+<!-- synced_at_utc: 2026-04-23T07:03:05Z -->
 
 name: Orchestrate Autonomous Self-Training Cycle
 
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       incremental_plan_json:
-        description: Optional JSON array (or {"increments": [...]}) describing autonomous incremental slices
+        description: 'Optional JSON array (or {"increments": [...]}) describing autonomous incremental slices'
         required: false
         default: ""
       wiki_dry_run:

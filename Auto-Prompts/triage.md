@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/triage.prompt.md -->
-<!-- source_commit: cd2bb93 -->
-<!-- synced_at_utc: 2026-04-23T06:49:42Z -->
+<!-- source_commit: 6be1637 -->
+<!-- synced_at_utc: 2026-04-23T07:03:05Z -->
 
 ---
 name: triage
@@ -18,6 +18,7 @@ Requirements:
 - Create or update a GitHub issue for the idea with custom labels when provided.
 - Ensure label `triage-idea` is applied so cloud orchestration can trigger from issue events.
 - Include label `copilot-suggestion` when the idea originates from Copilot review findings.
+- Clear backlog triage issues and triage automation PRs before creating new ones unless backlog cleanup is explicitly disabled.
 - Trigger cloud orchestration through workflow `.github/workflows/orchestrate-triage-idea-cloud.yml`.
 - Preserve provenance labels on generated pull requests (`copilot-auto-approve` and `copilot-bypass-vibe-coded` unless overridden).
 - Return concrete outputs: issue URL, workflow run URL, generated PR URL (if created), and any skipped-no-change reason.
