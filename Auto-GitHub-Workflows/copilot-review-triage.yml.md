@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/copilot-review-triage.yml -->
-<!-- source_commit: be5cf38 -->
-<!-- synced_at_utc: 2026-04-23T06:14:52Z -->
+<!-- source_commit: 8034082 -->
+<!-- synced_at_utc: 2026-04-23T06:18:59Z -->
 
 name: Copilot Review Triage
 
@@ -25,6 +25,10 @@ on:
       - submitted
       - edited
       - dismissed
+  pull_request_review_thread:
+    types:
+      - resolved
+      - unresolved
 
 jobs:
   copilot-review-triage:
@@ -230,7 +234,7 @@ jobs:
                     branch_prefix: "triage-copilot",
                     draft_pr: "true",
                     skip_if_no_changes: "true",
-                    sync_wiki: "true",
+                    sync_wiki: "false",
                   },
                 });
 

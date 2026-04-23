@@ -2,8 +2,8 @@
 
 This page is maintained by scripts/workflow-sync-wiki.sh.
 
-- Source commit: be5cf38
-- Synced at (UTC): 2026-04-23T06:14:52Z
+- Source commit: 8034082
+- Synced at (UTC): 2026-04-23T06:18:59Z
 
 ## Synced Pages
 
@@ -36,8 +36,8 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 - [Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md](Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md](Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md)
-- [Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md](Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md](Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md)
+- [Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md](Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md)
 - [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/train-not-banana-model.yml.md](Auto-GitHub-Workflows/train-not-banana-model.yml.md)
 - [Auto-GitHub-Instructions/api.instructions.md](Auto-GitHub-Instructions/api.instructions.md)

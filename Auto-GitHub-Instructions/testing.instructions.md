@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/instructions/testing.instructions.md -->
-<!-- source_commit: be5cf38 -->
-<!-- synced_at_utc: 2026-04-23T06:14:52Z -->
+<!-- source_commit: 8034082 -->
+<!-- synced_at_utc: 2026-04-23T06:18:59Z -->
 
 ---
 name: Testing And Coverage Standards

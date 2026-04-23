@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/train-not-banana-model.yml -->
-<!-- source_commit: be5cf38 -->
-<!-- synced_at_utc: 2026-04-23T06:14:52Z -->
+<!-- source_commit: 8034082 -->
+<!-- synced_at_utc: 2026-04-23T06:18:59Z -->
 
 name: Train Not-Banana Model
 
@@ -576,21 +576,20 @@ jobs:
           ctest --test-dir build/native -C Release --output-on-failure
 
   persist-registry-history:
-    if: >-
-      ${{
-        github.actor != 'github-actions[bot]' &&
+    if: ${{
+      github.actor != 'github-actions[bot]' &&
+      (
+        (github.event_name == 'workflow_dispatch' && github.event.inputs.persist_registry_history == 'true') ||
         (
-          (github.event_name == 'workflow_dispatch' && github.event.inputs.persist_registry_history == 'true') ||
+          github.event_name == 'push' &&
           (
-            github.event_name == 'push' &&
-            (
-              contains(join(github.event.commits.*.added, ' '), 'data/not-banana/corpus.json') ||
-              contains(join(github.event.commits.*.modified, ' '), 'data/not-banana/corpus.json') ||
-              contains(join(github.event.commits.*.removed, ' '), 'data/not-banana/corpus.json')
-            )
+            contains(join(github.event.commits.*.added, ' '), 'data/not-banana/corpus.json') ||
+            contains(join(github.event.commits.*.modified, ' '), 'data/not-banana/corpus.json') ||
+            contains(join(github.event.commits.*.removed, ' '), 'data/not-banana/corpus.json')
           )
         )
-      }}
+      )
+    }}
     runs-on: ubuntu-latest
     needs: train
     steps:
