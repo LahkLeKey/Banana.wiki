@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/review-banana-change.prompt.md -->
-<!-- source_commit: a3c8cb0 -->
-<!-- synced_at_utc: 2026-04-23T07:57:34Z -->
+<!-- source_commit: 51c8505 -->
+<!-- synced_at_utc: 2026-04-23T08:13:55Z -->
 
 ---
 name: review-banana-change
