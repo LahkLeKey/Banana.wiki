@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-triaged-item-pr.yml -->
-<!-- source_commit: 042f2a0 -->
-<!-- synced_at_utc: 2026-04-23T08:21:01Z -->
+<!-- source_commit: 2276920 -->
+<!-- synced_at_utc: 2026-04-23T08:21:56Z -->
 
 name: Orchestrate Triaged Item Pull Request
 
