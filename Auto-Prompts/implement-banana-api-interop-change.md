@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/implement-banana-api-interop-change.prompt.md -->
-<!-- source_commit: 8bd7cff -->
-<!-- synced_at_utc: 2026-04-23T07:54:09Z -->
+<!-- source_commit: a3c8cb0 -->
+<!-- synced_at_utc: 2026-04-23T07:57:34Z -->
 
 ---
 name: implement-banana-api-interop-change
