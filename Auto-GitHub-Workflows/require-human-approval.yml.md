@@ -1,0 +1,167 @@
+<!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
+<!-- source: .github/workflows/require-human-approval.yml -->
+<!-- source_commit: be5cf38 -->
+<!-- synced_at_utc: 2026-04-23T06:14:52Z -->
+
+name: Require Human Approval (Automation PRs)
+
+permissions:
+  contents: read
+  pull-requests: read
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - labeled
+      - unlabeled
+      - ready_for_review
+      - edited
+  pull_request_review:
+    types:
+      - submitted
+      - edited
+      - dismissed
+
+jobs:
+  require-human-approval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify at least one human approval for automation PRs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pullNumber = context.payload.pull_request?.number;
+            if (!pullNumber) {
+              core.notice("No pull request context found for this event.");
+              return;
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pullNumber,
+            });
+
+            const labels = (pr.labels || []).map((label) => label.name);
+            const headBranch = pr.head?.ref || "";
+            const soloBypassLabel = "solo-maintainer-bypass";
+            const autonomousCycleLabel = "copilot-autonomous-cycle";
+            const vibeBypassLabel = "copilot-bypass-vibe-coded";
+            const copilotReadyLabel = "copilot-triage-ready";
+            const automationBotLogin = "github-actions[bot]";
+            const automationBranchPrefixes = [
+              "triage/",
+              "triage-feedback/",
+              "model-release-history/",
+              "sdlc/",
+            ];
+            const prAuthorType = pr.user?.type || "";
+            const automationAuthor =
+              prAuthorType === "Bot" ||
+              (pr.user?.login || "").toLowerCase().endsWith("[bot]");
+            const requiresHumanApproval =
+              labels.includes("requires-human-approval") ||
+              labels.includes("automation") ||
+              automationBranchPrefixes.some((prefix) => headBranch.startsWith(prefix)) ||
+              automationAuthor;
+
+            if (!requiresHumanApproval) {
+              core.notice("Pull request is not marked as automation-managed. Skipping gate.");
+              return;
+            }
+
+            if (pr.draft) {
+              core.notice(
+                "Automation pull request is in draft state. Human-approval enforcement starts when it is ready for review."
+              );
+              return;
+            }
+
+            if (labels.includes(soloBypassLabel)) {
+              const prAuthor = (pr.user?.login || "").toLowerCase();
+              const repoOwner = (context.repo.owner || "").toLowerCase();
+              if (prAuthor !== repoOwner) {
+                core.setFailed(
+                  `Label '${soloBypassLabel}' may only be used when the repository owner is the pull request author.`
+                );
+                return;
+              }
+
+              core.notice(
+                `Bypassing human approval gate because '${soloBypassLabel}' is set on an owner-authored PR.`
+              );
+              return;
+            }
+
+            const reviews = await github.paginate(github.rest.pulls.listReviews, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pullNumber,
+              per_page: 100,
+            });
+
+            const latestReviewByUser = new Map();
+            for (const review of reviews) {
+              if (!review.user?.login) {
+                continue;
+              }
+              latestReviewByUser.set(review.user.login, {
+                state: review.state,
+                type: review.user.type || "",
+                commitId: review.commit_id || "",
+              });
+            }
+
+            const latestBotReview = latestReviewByUser.get(automationBotLogin);
+            const hasCurrentBotApproval =
+              !!latestBotReview &&
+              latestBotReview.state === "APPROVED" &&
+              latestBotReview.commitId === pr.head.sha;
+
+            const hasCopilotBypassLabel =
+              labels.includes(autonomousCycleLabel) || labels.includes(vibeBypassLabel);
+
+            if (hasCopilotBypassLabel) {
+              if (!labels.includes(copilotReadyLabel)) {
+                core.setFailed(
+                  `Labels '${autonomousCycleLabel}' or '${vibeBypassLabel}' require '${copilotReadyLabel}' before bypassing human approval.`
+                );
+                return;
+              }
+
+              if (!hasCurrentBotApproval) {
+                core.setFailed(
+                  `Labels '${autonomousCycleLabel}' or '${vibeBypassLabel}' require a current-head approval from ${automationBotLogin}.`
+                );
+                return;
+              }
+
+              core.notice(
+                `Bypassing human approval gate because Copilot bypass label is set and Copilot triage approval is current.`
+              );
+              return;
+            }
+
+            const approvingHumans = [];
+            for (const [login, info] of latestReviewByUser.entries()) {
+              const isBot = info.type === "Bot" || login.endsWith("[bot]");
+              if (isBot || login === pr.user?.login) {
+                continue;
+              }
+              if (info.state === "APPROVED") {
+                approvingHumans.push(login);
+              }
+            }
+
+            if (approvingHumans.length < 1) {
+              core.setFailed(
+                "Automation pull requests require at least one human approval before merge."
+              );
+              return;
+            }
+
+            core.notice(`Human approvals: ${approvingHumans.join(", ")}`);
+

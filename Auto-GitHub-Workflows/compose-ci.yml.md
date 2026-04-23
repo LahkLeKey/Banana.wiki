@@ -1,0 +1,450 @@
+<!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
+<!-- source: .github/workflows/compose-ci.yml -->
+<!-- source_commit: be5cf38 -->
+<!-- synced_at_utc: 2026-04-23T06:14:52Z -->
+
+name: Compose CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  native-c-tests-coverage:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cinterop
+          POSTGRES_PASSWORD: cinterop
+          POSTGRES_DB: cinterop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cinterop -d cinterop"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install native coverage dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake gcovr libpq-dev postgresql-client
+
+      - name: Wait for PostgreSQL
+        run: |
+          for i in {1..30}; do
+            if pg_isready -h 127.0.0.1 -p 5432 -U cinterop -d cinterop; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "PostgreSQL did not become ready in time"
+          exit 1
+
+      - name: Assert native DB connection target
+        env:
+          BANANA_PG_CONNECTION: host=127.0.0.1 port=5432 user=cinterop password=cinterop dbname=cinterop
+        run: |
+          if [[ -z "${BANANA_PG_CONNECTION:-}" ]]; then
+            echo "BANANA_PG_CONNECTION is not set"
+            exit 1
+          fi
+
+          host="$(tr ' ' '\n' <<< "$BANANA_PG_CONNECTION" | awk -F= '$1=="host" { print $2; exit }')"
+          port="$(tr ' ' '\n' <<< "$BANANA_PG_CONNECTION" | awk -F= '$1=="port" { print $2; exit }')"
+
+          if [[ -z "$host" || -z "$port" ]]; then
+            echo "BANANA_PG_CONNECTION must include host and port"
+            exit 1
+          fi
+
+          echo "Native DB target: host=$host port=$port"
+
+      - name: Run native C tests with 80% coverage gate
+        env:
+          BANANA_PG_CONNECTION: host=127.0.0.1 port=5432 user=cinterop password=cinterop dbname=cinterop
+        run: |
+          chmod +x scripts/run-native-c-tests-with-coverage.sh
+          scripts/run-native-c-tests-with-coverage.sh
+
+      - name: Print native C summary in job output
+        if: always()
+        run: |
+          echo "===== Native C Coverage Summary ====="
+          cat .artifacts/native-c/Summary.txt
+
+      - name: Add native C summary to GitHub Actions summary
+        if: always()
+        run: |
+          {
+            echo "## Native C Coverage Summary"
+            echo
+            echo '```text'
+            cat .artifacts/native-c/Summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload native C coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-c-coverage
+          path: .artifacts/native-c
+
+  dotnet-unit-tests-coverage:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cinterop
+          POSTGRES_PASSWORD: cinterop
+          POSTGRES_DB: cinterop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cinterop -d cinterop"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake libpq-dev postgresql-client
+
+      - name: Wait for PostgreSQL
+        run: |
+          for i in {1..30}; do
+            if pg_isready -h 127.0.0.1 -p 5432 -U cinterop -d cinterop; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "PostgreSQL did not become ready in time"
+          exit 1
+
+      - name: Build native library
+        run: |
+          cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release -DBANANA_ENABLE_POSTGRES=ON
+          cmake --build build/native --config Release
+
+      - name: Run unit tests with coverage
+        env:
+          BANANA_NATIVE_PATH: ${{ github.workspace }}/build/native/bin
+          BANANA_PG_CONNECTION: host=127.0.0.1 port=5432 user=cinterop password=cinterop dbname=cinterop
+        run: |
+          dotnet test tests/unit/Banana.UnitTests.csproj -c Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory .artifacts/test-results/unit \
+            --logger "trx;LogFileName=unit.trx"
+
+      - name: Install ReportGenerator
+        run: dotnet tool install --global dotnet-reportgenerator-globaltool --version 5.3.11
+
+      - name: Generate unit coverage report
+        run: |
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          reportgenerator \
+            -reports:".artifacts/test-results/unit/**/coverage.cobertura.xml" \
+            -targetdir:".artifacts/coverage/unit-report" \
+            -reporttypes:"Cobertura;HtmlInline;TextSummary" \
+            -assemblyfilters:"+Banana.Api;-*Tests"
+
+      - name: Print .NET unit coverage summary in job output
+        if: always()
+        run: |
+          echo "===== .NET Unit Coverage Summary ====="
+          cat .artifacts/coverage/unit-report/Summary.txt
+
+      - name: Add .NET unit coverage summary to GitHub Actions summary
+        if: always()
+        run: |
+          {
+            echo "## .NET Unit Coverage Summary"
+            echo
+            echo '```text'
+            cat .artifacts/coverage/unit-report/Summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload unit test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: .artifacts/test-results/unit
+
+      - name: Upload unit coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-coverage-report
+          path: .artifacts/coverage/unit-report
+
+  dotnet-integration-tests-coverage:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cinterop
+          POSTGRES_PASSWORD: cinterop
+          POSTGRES_DB: cinterop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cinterop -d cinterop"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake libpq-dev postgresql-client
+
+      - name: Wait for PostgreSQL
+        run: |
+          for i in {1..30}; do
+            if pg_isready -h 127.0.0.1 -p 5432 -U cinterop -d cinterop; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "PostgreSQL did not become ready in time"
+          exit 1
+
+      - name: Build native library
+        run: |
+          cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release -DBANANA_ENABLE_POSTGRES=ON
+          cmake --build build/native --config Release
+
+      - name: Run integration tests with coverage
+        env:
+          BANANA_NATIVE_PATH: ${{ github.workspace }}/build/native/bin
+          BANANA_PG_CONNECTION: host=127.0.0.1 port=5432 user=cinterop password=cinterop dbname=cinterop
+        run: |
+          dotnet test tests/integration/Banana.IntegrationTests.csproj -c Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory .artifacts/test-results/integration \
+            --logger "trx;LogFileName=integration.trx"
+
+      - name: Install ReportGenerator
+        run: dotnet tool install --global dotnet-reportgenerator-globaltool --version 5.3.11
+
+      - name: Generate integration coverage report
+        run: |
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          reportgenerator \
+            -reports:".artifacts/test-results/integration/**/coverage.cobertura.xml" \
+            -targetdir:".artifacts/coverage/integration-report" \
+            -reporttypes:"Cobertura;HtmlInline;TextSummary" \
+            -assemblyfilters:"+Banana.Api;-*Tests"
+
+      - name: Print .NET integration coverage summary in job output
+        if: always()
+        run: |
+          echo "===== .NET Integration Coverage Summary ====="
+          cat .artifacts/coverage/integration-report/Summary.txt
+
+      - name: Add .NET integration coverage summary to GitHub Actions summary
+        if: always()
+        run: |
+          {
+            echo "## .NET Integration Coverage Summary"
+            echo
+            echo '```text'
+            cat .artifacts/coverage/integration-report/Summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload integration test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-results
+          path: .artifacts/test-results/integration
+
+      - name: Upload integration coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-coverage-report
+          path: .artifacts/coverage/integration-report
+
+  dotnet-api-coverage-aggregate:
+    runs-on: ubuntu-latest
+    needs:
+      - dotnet-unit-tests-coverage
+      - dotnet-integration-tests-coverage
+    steps:
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Download unit test results
+        uses: actions/download-artifact@v4
+        with:
+          name: unit-test-results
+          path: .artifacts/aggregate/unit
+
+      - name: Download integration test results
+        uses: actions/download-artifact@v4
+        with:
+          name: integration-test-results
+          path: .artifacts/aggregate/integration
+
+      - name: Install ReportGenerator
+        run: dotnet tool install --global dotnet-reportgenerator-globaltool --version 5.3.11
+
+      - name: Generate aggregate API coverage report
+        run: |
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          reportgenerator \
+            -reports:".artifacts/aggregate/**/coverage.cobertura.xml" \
+            -targetdir:".artifacts/coverage/aggregate-report" \
+            -reporttypes:"Cobertura;HtmlInline;TextSummary" \
+            -assemblyfilters:"+Banana.Api;-*Tests"
+
+      - name: Print .NET aggregate API coverage summary in job output
+        if: always()
+        run: |
+          echo "===== .NET Aggregate API Coverage Summary ====="
+          cat .artifacts/coverage/aggregate-report/Summary.txt
+
+      - name: Add .NET aggregate API coverage summary to GitHub Actions summary
+        if: always()
+        run: |
+          {
+            echo "## .NET Aggregate API Coverage Summary"
+            echo
+            echo '```text'
+            cat .artifacts/coverage/aggregate-report/Summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload aggregate coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dotnet-coverage-aggregate
+          path: .artifacts/coverage/aggregate-report
+
+  typescript-api-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/typescript/api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type check
+        run: bun run check
+
+      - name: Run TypeScript API tests with coverage
+        run: |
+          mkdir -p ../../.artifacts/typescript-api
+          bun test --coverage | tee ../../.artifacts/typescript-api/coverage.txt
+
+      - name: Add TypeScript API coverage output to GitHub Actions summary
+        if: always()
+        run: |
+          {
+            echo "## TypeScript API Test Coverage Output"
+            echo
+            echo '```text'
+            cat ../../.artifacts/typescript-api/coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload TypeScript API coverage output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: typescript-api-coverage-output
+          path: .artifacts/typescript-api
+
+  compose-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Docker Compose tests profile
+        run: |
+          docker compose --profile tests up --build --abort-on-container-exit --exit-code-from test-all test-all
+
+      - name: Cleanup tests profile
+        if: always()
+        run: docker compose --profile tests down -v --remove-orphans
+
+  compose-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Start runtime profile
+        run: docker compose --profile runtime up --build -d api
+
+      - name: Wait for API
+        run: |
+          for i in {1..30}; do
+            if curl -fsS "http://localhost:8080/health"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API did not become ready in time"
+          exit 1
+
+      - name: Cleanup runtime profile
+        if: always()
+        run: docker compose --profile runtime down -v --remove-orphans
+
+  compose-electron:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Docker Compose electron profile
+        run: |
+          docker compose --profile electron up --build --abort-on-container-exit --exit-code-from electron-example electron-example
+
+      - name: Cleanup electron profile
+        if: always()
+        run: docker compose --profile electron down -v --remove-orphans
+
