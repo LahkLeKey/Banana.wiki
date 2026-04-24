@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: docs/developer-onboarding.md -->
-<!-- source_commit: a3cb49d -->
-<!-- synced_at_utc: 2026-04-24T14:12:39Z -->
+<!-- source_commit: 80fb1c9 -->
+<!-- synced_at_utc: 2026-04-24T14:12:58Z -->
 
 # Developer Onboarding
 
