@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/debug-banana-ci.prompt.md -->
-<!-- source_commit: fb1813e -->
-<!-- synced_at_utc: 2026-04-23T17:56:18Z -->
+<!-- source_commit: cfcf7c4 -->
+<!-- synced_at_utc: 2026-04-24T00:18:26Z -->
 
 ---
 name: debug-banana-ci
