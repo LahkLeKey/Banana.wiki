@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/copilot-review-triage.yml -->
-<!-- source_commit: 80fb1c9 -->
-<!-- synced_at_utc: 2026-04-24T14:12:58Z -->
+<!-- source_commit: dddcafb -->
+<!-- synced_at_utc: 2026-04-24T23:11:26Z -->
 
 name: Copilot Review Triage
 
@@ -709,6 +709,15 @@ jobs:
             }
 
             const botLogin = "github-actions[bot]";
+            const prAuthorLogin = (pr.user?.login || "").toLowerCase();
+            if (prAuthorLogin === botLogin.toLowerCase()) {
+              core.notice(
+                "Skipping automated approval because github-actions[bot] cannot approve its own pull request."
+              );
+              await enableAutoMergeIfEligible();
+              return;
+            }
+
             const latestBotReview = latestReviewByUser.get(botLogin);
             if (
               latestBotReview &&
