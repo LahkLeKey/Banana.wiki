@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-not-banana-feedback-loop.yml -->
-<!-- source_commit: 28b1166 -->
-<!-- synced_at_utc: 2026-04-24T14:01:52Z -->
+<!-- source_commit: 4c14a76 -->
+<!-- synced_at_utc: 2026-04-24T14:05:02Z -->
 
 name: Orchestrate Not-Banana Feedback Loop
 
@@ -83,7 +83,7 @@ on:
       labels:
         description: Labels for generated feedback pull request
         required: false
-        default: "automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven,feedback-loop"
+        default: "automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven,feedback-loop,agent:banana-classifier-agent"
       reviewers:
         description: Optional reviewer usernames as comma-separated values or [array] syntax
         required: false
@@ -149,6 +149,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BANANA_REQUIRED_HUMAN_REVIEWER: LahkLeKey
       BANANA_FEEDBACK_PATH: ${{ github.event.inputs.feedback_path || 'data/not-banana/feedback/inbox.json' }}
       BANANA_CORPUS_PATH: ${{ github.event.inputs.corpus_path || 'data/not-banana/corpus.json' }}
       BANANA_FEEDBACK_STATUS_FILTER: ${{ github.event.inputs.status_filter || 'approved' }}
@@ -163,7 +164,7 @@ jobs:
       BANANA_COMMIT_MESSAGE: "${{ github.event.inputs.commit_message || 'chore(feedback): apply not-banana feedback into corpus' }}"
       BANANA_PR_TITLE: ${{ github.event.inputs.pr_title || '' }}
       BANANA_DRAFT_PR: ${{ github.event.inputs.draft_pr || 'true' }}
-      BANANA_PR_LABELS: ${{ github.event.inputs.labels || 'automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven,feedback-loop' }}
+      BANANA_PR_LABELS: ${{ github.event.inputs.labels || 'automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven,feedback-loop,agent:banana-classifier-agent' }}
       BANANA_PR_REVIEWERS: ${{ github.event.inputs.reviewers || '' }}
       BANANA_WIKI_DRY_RUN: ${{ github.event.inputs.wiki_dry_run || 'false' }}
       BANANA_WIKI_PUSH: ${{ github.event.inputs.wiki_push || 'true' }}
