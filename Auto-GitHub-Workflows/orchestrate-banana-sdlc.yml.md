@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-banana-sdlc.yml -->
-<!-- source_commit: afb38c7 -->
-<!-- synced_at_utc: 2026-04-24T00:18:53Z -->
+<!-- source_commit: 66467eb -->
+<!-- synced_at_utc: 2026-04-24T05:02:06Z -->
 
 name: Orchestrate Banana SDLC
 
@@ -39,7 +39,7 @@ on:
       labels:
         description: Labels applied to generated incremental pull requests
         required: false
-        default: "automation,sdlc,triaged-item,requires-human-approval,copilot-auto-approve,copilot-bypass-vibe-coded"
+        default: "automation,sdlc,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven"
       reviewers:
         description: Optional reviewer usernames as comma-separated values or [array] syntax
         required: false
@@ -134,7 +134,7 @@ jobs:
       BANANA_BASE_BRANCH: ${{ github.event.inputs.base_branch || 'main' }}
       BANANA_BRANCH_PREFIX: ${{ github.event.inputs.branch_prefix || 'sdlc' }}
       BANANA_DRAFT_PR: ${{ github.event.inputs.draft_pr || 'true' }}
-      BANANA_PR_LABELS: ${{ github.event.inputs.labels || 'automation,sdlc,triaged-item,requires-human-approval,copilot-auto-approve,copilot-bypass-vibe-coded' }}
+      BANANA_PR_LABELS: ${{ github.event.inputs.labels || 'automation,sdlc,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven' }}
       BANANA_PR_REVIEWERS: ${{ github.event.inputs.reviewers || '' }}
       BANANA_SDLC_SKIP_NO_CHANGES: ${{ github.event.inputs.skip_no_changes || 'true' }}
       BANANA_SDLC_CONTINUE_ON_ERROR: ${{ github.event.inputs.continue_on_error || 'false' }}
