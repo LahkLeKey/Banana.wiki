@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/triage.prompt.md -->
-<!-- source_commit: cfcf7c4 -->
-<!-- synced_at_utc: 2026-04-24T00:18:26Z -->
+<!-- source_commit: afb38c7 -->
+<!-- synced_at_utc: 2026-04-24T00:18:53Z -->
 
 ---
 name: triage
