@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/require-human-approval.yml -->
-<!-- source_commit: 6be1637 -->
-<!-- synced_at_utc: 2026-04-23T07:03:05Z -->
+<!-- source_commit: 66467eb -->
+<!-- synced_at_utc: 2026-04-24T03:13:15Z -->
 
 name: Require Human Approval (Automation PRs)
 
@@ -55,7 +55,7 @@ jobs:
             const headBranch = pr.head?.ref || "";
             const soloBypassLabel = "solo-maintainer-bypass";
             const autonomousCycleLabel = "copilot-autonomous-cycle";
-            const vibeBypassLabel = "copilot-bypass-vibe-coded";
+            const speckitDrivenLabel = "speckit-driven";
             const copilotReadyLabel = "copilot-triage-ready";
             const automationBotLogin = "github-actions[bot]";
             const automationBranchPrefixes = [
@@ -128,19 +128,19 @@ jobs:
               latestBotReview.commitId === pr.head.sha;
 
             const hasCopilotBypassLabel =
-              labels.includes(autonomousCycleLabel) || labels.includes(vibeBypassLabel);
+              labels.includes(autonomousCycleLabel) || labels.includes(speckitDrivenLabel);
 
             if (hasCopilotBypassLabel) {
               if (!labels.includes(copilotReadyLabel)) {
                 core.setFailed(
-                  `Labels '${autonomousCycleLabel}' or '${vibeBypassLabel}' require '${copilotReadyLabel}' before bypassing human approval.`
+                  `Labels '${autonomousCycleLabel}' or '${speckitDrivenLabel}' require '${copilotReadyLabel}' before bypassing human approval.`
                 );
                 return;
               }
 
               if (!hasCurrentBotApproval) {
                 core.setFailed(
-                  `Labels '${autonomousCycleLabel}' or '${vibeBypassLabel}' require a current-head approval from ${automationBotLogin}.`
+                  `Labels '${autonomousCycleLabel}' or '${speckitDrivenLabel}' require a current-head approval from ${automationBotLogin}.`
                 );
                 return;
               }

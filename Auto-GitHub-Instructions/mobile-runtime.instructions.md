@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/instructions/mobile-runtime.instructions.md -->
-<!-- source_commit: 6be1637 -->
-<!-- synced_at_utc: 2026-04-23T07:03:05Z -->
+<!-- source_commit: 66467eb -->
+<!-- synced_at_utc: 2026-04-24T03:13:15Z -->
 
 ---
 name: Mobile Runtime Standards

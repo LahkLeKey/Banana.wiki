@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/triage.prompt.md -->
-<!-- source_commit: 6be1637 -->
-<!-- synced_at_utc: 2026-04-23T07:03:05Z -->
+<!-- source_commit: 66467eb -->
+<!-- synced_at_utc: 2026-04-24T03:13:15Z -->
 
 ---
 name: triage
@@ -18,9 +18,16 @@ Requirements:
 - Create or update a GitHub issue for the idea with custom labels when provided.
 - Ensure label `triage-idea` is applied so cloud orchestration can trigger from issue events.
 - Include label `copilot-suggestion` when the idea originates from Copilot review findings.
+- Mark AI-originated triage issues with `ai-generated` and avoid applying `source-human-issue`.
+- Preserve human-template routing markers (`banana-intake-source` and `banana-target-agent`) when orchestrating from existing human-created issues.
+- Support any static helper agent defined in `.github/agents/*.agent.md` when `banana-target-agent` is provided by a human template.
+- Keep propagated `agent:*` labels on both triage issues and generated PRs for deterministic helper routing.
 - Clear backlog triage issues and triage automation PRs before creating new ones unless backlog cleanup is explicitly disabled.
+- When the idea is epic-like, decompose it into linked `epic`, `user-story`, and `task` issues instead of keeping a 1:1 issue-to-PR shape.
+- Start CI from the first generated task by dispatching triage orchestration for that task with backlog cleanup disabled.
+- Preserve epic/story/task labels on generated PRs so backlog iteration can progress task-by-task until epic completion.
 - Trigger cloud orchestration through workflow `.github/workflows/orchestrate-triage-idea-cloud.yml`.
-- Preserve provenance labels on generated pull requests (`copilot-auto-approve` and `copilot-bypass-vibe-coded` unless overridden).
+- Preserve provenance labels on generated pull requests (`copilot-auto-approve` and `speckit-driven` unless overridden).
 - Return concrete outputs: issue URL, workflow run URL, generated PR URL (if created), and any skipped-no-change reason.
 
 Relevant assets:

@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-triage-idea-cloud.yml -->
-<!-- source_commit: 6be1637 -->
-<!-- synced_at_utc: 2026-04-23T07:03:05Z -->
+<!-- source_commit: 66467eb -->
+<!-- synced_at_utc: 2026-04-24T03:13:15Z -->
 
 name: Orchestrate Triage Idea Cloud
 
@@ -23,13 +23,13 @@ on:
         required: false
         default: ""
       issue_labels:
-        description: Comma-separated labels to apply to triage issue
+        description: Comma-separated labels to apply when creating a triage issue via workflow_dispatch
         required: false
-        default: "triage-idea,copilot-suggestion,automation,copilot-bypass-vibe-coded"
+        default: "triage-idea,copilot-suggestion,ai-generated,automation,speckit-driven"
       pr_labels:
         description: Comma-separated labels for generated pull request
         required: false
-        default: "automation,triaged-item,copilot-auto-approve,copilot-autonomous-cycle,copilot-bypass-vibe-coded"
+        default: "automation,triaged-item,copilot-auto-approve,copilot-autonomous-cycle,speckit-driven"
       base_branch:
         description: Base branch that receives generated pull request
         required: false
@@ -57,7 +57,7 @@ on:
       backlog_issue_labels:
         description: Comma-separated issue labels used to select backlog issues for cleanup
         required: false
-        default: "triage-idea,copilot-suggestion"
+        default: "copilot-suggestion,ai-generated"
       backlog_pr_labels:
         description: Comma-separated PR labels used to select backlog pull requests for cleanup
         required: false
@@ -78,6 +78,22 @@ on:
         description: Comma-separated workflow files to dispatch for PR gate checks
         required: false
         default: "copilot-review-triage.yml,require-human-approval.yml"
+      epic_decomposition:
+        description: Decompose epic-like triage ideas into linked user stories and tasks
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      epic_auto_dispatch_first_task:
+        description: Dispatch triage automation for the first generated epic task
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
       reviewers:
         description: Optional reviewer usernames as comma-separated values or [array] syntax
         required: false
@@ -137,23 +153,25 @@ on:
 
 jobs:
   orchestrate-triage-idea:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && ((github.event.action == 'opened' && (contains(github.event.issue.labels.*.name, 'triage-idea') || contains(github.event.issue.labels.*.name, 'copilot-suggestion'))) || (github.event.action == 'labeled' && (github.event.label.name == 'triage-idea' || github.event.label.name == 'copilot-suggestion')))) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && ((github.event.action == 'opened' && (contains(github.event.issue.labels.*.name, 'triage-idea') || contains(github.event.issue.labels.*.name, 'copilot-suggestion') || contains(github.event.issue.labels.*.name, 'human-triage'))) || (github.event.action == 'labeled' && (github.event.label.name == 'triage-idea' || github.event.label.name == 'copilot-suggestion' || github.event.label.name == 'human-triage')))) }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       BANANA_TRIAGE_IDEA: ${{ github.event.inputs.idea || '' }}
       BANANA_TRIAGE_ISSUE_NUMBER: ${{ github.event_name == 'issues' && github.event.issue.number || github.event.inputs.issue_number || '' }}
-      BANANA_TRIAGE_ISSUE_LABELS: ${{ github.event.inputs.issue_labels || 'triage-idea,copilot-suggestion,automation,copilot-bypass-vibe-coded' }}
-      BANANA_TRIAGE_PR_LABELS: ${{ github.event.inputs.pr_labels || 'automation,triaged-item,copilot-auto-approve,copilot-autonomous-cycle,copilot-bypass-vibe-coded' }}
+      BANANA_TRIAGE_ISSUE_LABELS: ${{ github.event_name == 'issues' && join(github.event.issue.labels.*.name, ',') || github.event.inputs.issue_labels || 'triage-idea,copilot-suggestion,ai-generated,automation,speckit-driven' }}
+      BANANA_TRIAGE_PR_LABELS: ${{ github.event.inputs.pr_labels || 'automation,triaged-item,copilot-auto-approve,copilot-autonomous-cycle,speckit-driven' }}
       BANANA_BASE_BRANCH: ${{ github.event.inputs.base_branch || 'main' }}
       BANANA_BRANCH_PREFIX: ${{ github.event.inputs.branch_prefix || 'triage' }}
       BANANA_DRAFT_PR: ${{ github.event.inputs.draft_pr || 'false' }}
       BANANA_TRIAGE_CLEAR_BACKLOG: ${{ github.event.inputs.clear_backlog || 'true' }}
-      BANANA_TRIAGE_BACKLOG_ISSUE_LABELS: ${{ github.event.inputs.backlog_issue_labels || 'triage-idea,copilot-suggestion' }}
+      BANANA_TRIAGE_BACKLOG_ISSUE_LABELS: ${{ github.event.inputs.backlog_issue_labels || 'copilot-suggestion,ai-generated' }}
       BANANA_TRIAGE_BACKLOG_PR_LABELS: ${{ github.event.inputs.backlog_pr_labels || 'automation,triaged-item' }}
       BANANA_TRIAGE_BACKLOG_PR_BRANCH_PREFIXES: ${{ github.event.inputs.backlog_pr_branch_prefixes || 'triage/,triage-copilot/,triage-feedback/' }}
       BANANA_TRIAGE_DISPATCH_REQUIRED_CHECKS: ${{ github.event.inputs.dispatch_required_checks || 'true' }}
       BANANA_TRIAGE_CHECK_WORKFLOWS: ${{ github.event.inputs.check_workflows || 'copilot-review-triage.yml,require-human-approval.yml' }}
+      BANANA_TRIAGE_ENABLE_EPIC_DECOMPOSITION: ${{ github.event.inputs.epic_decomposition || 'true' }}
+      BANANA_TRIAGE_EPIC_AUTO_DISPATCH_FIRST_TASK: ${{ github.event.inputs.epic_auto_dispatch_first_task || 'true' }}
       BANANA_PR_REVIEWERS: ${{ github.event.inputs.reviewers || '' }}
       BANANA_SKIP_IF_NO_CHANGES: ${{ github.event.inputs.skip_if_no_changes || 'true' }}
       BANANA_SYNC_WIKI: ${{ github.event.inputs.sync_wiki || 'true' }}

@@ -2,7 +2,7 @@
 
 This wiki is the fastest way to get productive in Banana without breaking runtime contracts.
 
-## 10-Minute Vibe Path
+## 10-Minute Spec Kit Path
 
 1. Run [First-Day-Checklist.md](First-Day-Checklist.md).
 2. Launch VS Code profile `Demo Channel` and verify `/health` and `/banana`.

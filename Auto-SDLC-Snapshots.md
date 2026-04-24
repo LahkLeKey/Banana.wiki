@@ -2,8 +2,8 @@
 
 This page is maintained by scripts/workflow-sync-wiki.sh.
 
-- Source commit: 6be1637
-- Synced at (UTC): 2026-04-23T07:03:05Z
+- Source commit: 66467eb
+- Synced at (UTC): 2026-04-24T03:13:15Z
 
 ## Synced Pages
 
@@ -15,6 +15,7 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 - [Auto-Prompts/debug-banana-ci.md](Auto-Prompts/debug-banana-ci.md)
 - [Auto-Prompts/debug-banana-mobile-runtime.md](Auto-Prompts/debug-banana-mobile-runtime.md)
 - [Auto-Prompts/debug-banana-test-failure.md](Auto-Prompts/debug-banana-test-failure.md)
+- [Auto-Prompts/focus-on-open-pull-requests.md](Auto-Prompts/focus-on-open-pull-requests.md)
 - [Auto-Prompts/implement-banana-api-interop-change.md](Auto-Prompts/implement-banana-api-interop-change.md)
 - [Auto-Prompts/implement-banana-api-pipeline-change.md](Auto-Prompts/implement-banana-api-pipeline-change.md)
 - [Auto-Prompts/implement-banana-change.md](Auto-Prompts/implement-banana-change.md)
@@ -25,8 +26,14 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 - [Auto-Prompts/implement-banana-native-wrapper-change.md](Auto-Prompts/implement-banana-native-wrapper-change.md)
 - [Auto-Prompts/implement-banana-react-ui-change.md](Auto-Prompts/implement-banana-react-ui-change.md)
 - [Auto-Prompts/implement-banana-workflow-change.md](Auto-Prompts/implement-banana-workflow-change.md)
+- [Auto-Prompts/iterate-the-backlog.md](Auto-Prompts/iterate-the-backlog.md)
 - [Auto-Prompts/plan-banana-change.md](Auto-Prompts/plan-banana-change.md)
 - [Auto-Prompts/review-banana-change.md](Auto-Prompts/review-banana-change.md)
+- [Auto-Prompts/speckit.git.commit.md](Auto-Prompts/speckit.git.commit.md)
+- [Auto-Prompts/speckit.git.feature.md](Auto-Prompts/speckit.git.feature.md)
+- [Auto-Prompts/speckit.git.initialize.md](Auto-Prompts/speckit.git.initialize.md)
+- [Auto-Prompts/speckit.git.remote.md](Auto-Prompts/speckit.git.remote.md)
+- [Auto-Prompts/speckit.git.validate.md](Auto-Prompts/speckit.git.validate.md)
 - [Auto-Prompts/sprint.md](Auto-Prompts/sprint.md)
 - [Auto-Prompts/triage.md](Auto-Prompts/triage.md)
 - [Auto-Prompts/validate-banana-change.md](Auto-Prompts/validate-banana-change.md)
@@ -36,8 +43,8 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 - [Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md](Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md](Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md)
-- [Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md](Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md](Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md)
+- [Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md](Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md)
 - [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/train-not-banana-model.yml.md](Auto-GitHub-Workflows/train-not-banana-model.yml.md)
 - [Auto-GitHub-Instructions/api.instructions.md](Auto-GitHub-Instructions/api.instructions.md)
