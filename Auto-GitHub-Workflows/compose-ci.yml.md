@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/compose-ci.yml -->
-<!-- source_commit: 66467eb -->
-<!-- synced_at_utc: 2026-04-24T11:49:38Z -->
+<!-- source_commit: 28b1166 -->
+<!-- synced_at_utc: 2026-04-24T14:01:52Z -->
 
 name: Compose CI
 

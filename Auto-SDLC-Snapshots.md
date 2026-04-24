@@ -2,8 +2,8 @@
 
 This page is maintained by scripts/workflow-sync-wiki.sh.
 
-- Source commit: 66467eb
-- Synced at (UTC): 2026-04-24T11:49:38Z
+- Source commit: 28b1166
+- Synced at (UTC): 2026-04-24T14:01:52Z
 
 ## Synced Pages
 
@@ -38,6 +38,7 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 - [Auto-Prompts/triage.md](Auto-Prompts/triage.md)
 - [Auto-Prompts/validate-banana-change.md](Auto-Prompts/validate-banana-change.md)
 - [Auto-GitHub/copilot-instructions.md](Auto-GitHub/copilot-instructions.md)
+- [Auto-GitHub-Workflows/ai-contract-guard.yml.md](Auto-GitHub-Workflows/ai-contract-guard.yml.md)
 - [Auto-GitHub-Workflows/compose-ci.yml.md](Auto-GitHub-Workflows/compose-ci.yml.md)
 - [Auto-GitHub-Workflows/copilot-review-triage.yml.md](Auto-GitHub-Workflows/copilot-review-triage.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md)
