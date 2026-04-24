@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/implement-banana-compose-change.prompt.md -->
-<!-- source_commit: 3c920f2 -->
-<!-- synced_at_utc: 2026-04-24T14:09:42Z -->
+<!-- source_commit: 1e235d7 -->
+<!-- synced_at_utc: 2026-04-24T14:09:49Z -->
 
 ---
 name: implement-banana-compose-change
