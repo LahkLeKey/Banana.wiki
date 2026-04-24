@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-triaged-item-pr.yml -->
-<!-- source_commit: 66467eb -->
-<!-- synced_at_utc: 2026-04-24T03:13:15Z -->
+<!-- source_commit: dddcafb -->
+<!-- synced_at_utc: 2026-04-24T23:58:42Z -->
 
 name: Orchestrate Triaged Item Pull Request
 
@@ -49,7 +49,7 @@ on:
       labels:
         description: Comma-separated labels for generated pull requests
         required: false
-        default: "automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven"
+        default: "automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven,agent:workflow-agent"
       reviewers:
         description: Optional reviewer usernames as comma-separated values or [array] syntax
         required: false
@@ -121,6 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BANANA_REQUIRED_HUMAN_REVIEWER: LahkLeKey
       BANANA_TRIAGE_ID: ${{ github.event.inputs.triage_id }}
       BANANA_TRIAGE_CHANGE_COMMAND: ${{ github.event.inputs.change_command }}
       BANANA_BASE_BRANCH: ${{ github.event.inputs.base_branch || 'main' }}
@@ -129,7 +130,7 @@ jobs:
       BANANA_PR_TITLE: ${{ github.event.inputs.pr_title || '' }}
       BANANA_PR_BODY: ${{ github.event.inputs.pr_body || '' }}
       BANANA_DRAFT_PR: ${{ github.event.inputs.draft_pr || 'true' }}
-      BANANA_PR_LABELS: ${{ github.event.inputs.labels || 'automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven' }}
+      BANANA_PR_LABELS: ${{ github.event.inputs.labels || 'automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven,agent:workflow-agent' }}
       BANANA_PR_REVIEWERS: ${{ github.event.inputs.reviewers || '' }}
       BANANA_SKIP_IF_NO_CHANGES: ${{ github.event.inputs.skip_if_no_changes || 'false' }}
       BANANA_WIKI_DRY_RUN: ${{ github.event.inputs.wiki_dry_run || 'false' }}
