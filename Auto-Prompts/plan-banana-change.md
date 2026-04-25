@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/plan-banana-change.prompt.md -->
 <!-- source_commit: 08f5738 -->
-<!-- synced_at_utc: 2026-04-25T16:18:04Z -->
+<!-- synced_at_utc: 2026-04-25T16:18:05Z -->
 
 ---
 name: plan-banana-change
