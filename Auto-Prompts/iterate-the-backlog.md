@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/iterate-the-backlog.prompt.md -->
-<!-- source_commit: 4232915 -->
-<!-- synced_at_utc: 2026-04-25T04:45:10Z -->
+<!-- source_commit: 3986f20 -->
+<!-- synced_at_utc: 2026-04-25T04:47:22Z -->
 
 ---
 name: iterate-the-backlog
