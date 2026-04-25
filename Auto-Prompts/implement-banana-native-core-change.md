@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/implement-banana-native-core-change.prompt.md -->
-<!-- source_commit: 7efd015 -->
-<!-- synced_at_utc: 2026-04-25T02:30:15Z -->
+<!-- source_commit: ac321ff -->
+<!-- synced_at_utc: 2026-04-25T02:44:23Z -->
 
 ---
 name: implement-banana-native-core-change
