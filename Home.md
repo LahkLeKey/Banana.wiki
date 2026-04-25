@@ -62,3 +62,17 @@ Use these boundaries when asking an agent to make changes:
 - core DAL: native persistence and projection code in `src/native/core/dal`
 - wrapper: ABI boundary in `src/native/wrapper` used by managed callers
 - pipeline: ordered ASP.NET request steps used by the banana calculation route
+
+<!-- AUTO-SYNC-WIKI-NAV START -->
+## Wiki Navigation
+
+### Human Reading
+- [Human-Reading-Guide.md](Human-Reading-Guide.md)
+
+### AI Audit Trails
+- [AI-Audit-Trails.md](AI-Audit-Trails.md)
+- [Auto-SDLC-Snapshots.md](Auto-SDLC-Snapshots.md)
+
+- Source commit: 3fb1207
+- Synced at (UTC): 2026-04-25T19:15:25Z
+<!-- AUTO-SYNC-WIKI-NAV END -->
