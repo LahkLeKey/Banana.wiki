@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/instructions/frontend.instructions.md -->
-<!-- source_commit: 982d3f9 -->
-<!-- synced_at_utc: 2026-04-25T04:48:44Z -->
+<!-- source_commit: d167912 -->
+<!-- synced_at_utc: 2026-04-25T04:51:27Z -->
 
 ---
 name: Frontend Standards
