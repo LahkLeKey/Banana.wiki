@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/instructions/api.instructions.md -->
-<!-- source_commit: 913fff4 -->
-<!-- synced_at_utc: 2026-04-25T04:28:09Z -->
+<!-- source_commit: d167028 -->
+<!-- synced_at_utc: 2026-04-25T04:29:43Z -->
 
 ---
 name: ASP.NET Pipeline Standards
