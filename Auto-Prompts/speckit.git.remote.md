@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/speckit.git.remote.prompt.md -->
-<!-- source_commit: 08f5738 -->
-<!-- synced_at_utc: 2026-04-25T16:18:10Z -->
+<!-- source_commit: f419cbb -->
+<!-- synced_at_utc: 2026-04-25T16:18:32Z -->
 
 ---
 agent: speckit.git.remote
