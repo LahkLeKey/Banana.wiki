@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: data/not-banana/README.md -->
 <!-- source_commit: 402f929 -->
-<!-- synced_at_utc: 2026-04-25T16:30:30Z -->
+<!-- synced_at_utc: 2026-04-25T16:30:32Z -->
 
 # Not-Banana Training Corpus
 
