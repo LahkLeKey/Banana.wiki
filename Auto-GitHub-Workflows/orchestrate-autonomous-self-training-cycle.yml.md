@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-autonomous-self-training-cycle.yml -->
-<!-- source_commit: 988dbe1 -->
-<!-- synced_at_utc: 2026-04-25T01:32:43Z -->
+<!-- source_commit: 26b4ade -->
+<!-- synced_at_utc: 2026-04-25T02:29:46Z -->
 
 name: Orchestrate Autonomous Self-Training Cycle
 
@@ -52,7 +52,16 @@ on:
 
 jobs:
   autonomous-self-training:
-    if: ${{ github.event_name != 'pull_request_target' || (github.event.pull_request.merged == true && (contains(github.event.pull_request.labels.*.name, 'copilot-autonomous-cycle') || contains(github.event.pull_request.labels.*.name, 'speckit-driven'))) }}
+    if: >-
+      ${{
+        github.event_name != 'pull_request_target' ||
+        (
+          github.event.pull_request.merged == true &&
+          (contains(github.event.pull_request.labels.*.name, 'copilot-autonomous-cycle') || contains(github.event.pull_request.labels.*.name, 'speckit-driven')) &&
+          github.event.pull_request.user.type != 'Bot' &&
+          startsWith(github.event.pull_request.head.ref, 'sdlc/') == false
+        )
+      }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
