@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/copilot-instructions.md -->
-<!-- source_commit: d52c644 -->
-<!-- synced_at_utc: 2026-04-25T01:13:10Z -->
+<!-- source_commit: 988dbe1 -->
+<!-- synced_at_utc: 2026-04-25T01:32:43Z -->
 
 # Banana Copilot Instructions
 
@@ -42,6 +42,7 @@
 
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+shell commands, and other important information, read:
+specs/001-agent-pulse-orchestration/plan.md
 <!-- SPECKIT END -->
 
