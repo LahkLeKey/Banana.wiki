@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: data/not-banana/feedback/README.md -->
-<!-- source_commit: ac321ff -->
-<!-- synced_at_utc: 2026-04-25T02:44:23Z -->
+<!-- source_commit: 7aa81e4 -->
+<!-- synced_at_utc: 2026-04-25T02:46:12Z -->
 
 # Not-Banana Feedback Inbox
 
