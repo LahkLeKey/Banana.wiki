@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/require-human-approval.yml -->
-<!-- source_commit: 10c7b1b -->
-<!-- synced_at_utc: 2026-04-25T16:23:10Z -->
+<!-- source_commit: 402f929 -->
+<!-- synced_at_utc: 2026-04-25T16:30:30Z -->
 
 name: Require Human Approval (Automation PRs)
 
@@ -106,12 +106,20 @@ jobs:
               !!requiredApproverReview &&
               requiredApproverReview.state === "APPROVED" &&
               requiredApproverReview.commitId === pr.head.sha;
+            const requiredApproverIsAuthor =
+              requiredApproverLogin.toLowerCase() === (pr.user?.login || "").toLowerCase();
 
             if (!hasRequiredApproverApproval) {
-              core.setFailed(
-                `Automation pull requests require a current-head approval from ${requiredApproverLogin} before merge.`
+              if (!requiredApproverIsAuthor) {
+                core.setFailed(
+                  `Automation pull requests require a current-head approval from ${requiredApproverLogin} before merge.`
+                );
+                return;
+              }
+
+              core.notice(
+                `Required approver '${requiredApproverLogin}' is also the pull request author; skipping self-approval requirement for head ${pr.head.sha}.`
               );
-              return;
             }
 
             const approvingHumans = [];
@@ -126,10 +134,16 @@ jobs:
             }
 
             if (approvingHumans.length < 1) {
-              core.setFailed(
-                "Automation pull requests require at least one human approval before merge."
+              if (!requiredApproverIsAuthor) {
+                core.setFailed(
+                  "Automation pull requests require at least one human approval before merge."
+                );
+                return;
+              }
+
+              core.notice(
+                "Required approver matches pull request author; allowing this automation PR without an additional human approval."
               );
-              return;
             }
 
             core.notice(`Human approvals: ${approvingHumans.join(", ")}`);

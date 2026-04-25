@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/copilot-instructions.md -->
-<!-- source_commit: 10c7b1b -->
-<!-- synced_at_utc: 2026-04-25T16:23:10Z -->
+<!-- source_commit: 402f929 -->
+<!-- synced_at_utc: 2026-04-25T16:30:30Z -->
 
 # Banana Copilot Instructions
 
