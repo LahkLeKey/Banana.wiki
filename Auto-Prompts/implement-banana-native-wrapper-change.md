@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/implement-banana-native-wrapper-change.prompt.md -->
-<!-- source_commit: 7f32087 -->
-<!-- synced_at_utc: 2026-04-25T02:55:14Z -->
+<!-- source_commit: 597f804 -->
+<!-- synced_at_utc: 2026-04-25T03:05:58Z -->
 
 ---
 name: implement-banana-native-wrapper-change
