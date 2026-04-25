@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/copilot-review-triage.yml -->
 <!-- source_commit: 402f929 -->
-<!-- synced_at_utc: 2026-04-25T16:30:38Z -->
+<!-- synced_at_utc: 2026-04-25T16:30:40Z -->
 
 name: Copilot Review Triage
 
