@@ -74,5 +74,5 @@ Use these boundaries when asking an agent to make changes:
 - [Auto-SDLC-Snapshots.md](Auto-SDLC-Snapshots.md)
 
 - Source commit: 3fb1207
-- Synced at (UTC): 2026-04-25T19:15:26Z
+- Synced at (UTC): 2026-04-25T19:15:28Z
 <!-- AUTO-SYNC-WIKI-NAV END -->
