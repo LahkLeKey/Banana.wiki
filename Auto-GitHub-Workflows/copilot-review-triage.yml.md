@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/copilot-review-triage.yml -->
-<!-- source_commit: ef3068c -->
-<!-- synced_at_utc: 2026-04-26T03:23:11Z -->
+<!-- source_commit: ea0c2d7 -->
+<!-- synced_at_utc: 2026-04-26T03:35:55Z -->
 
 name: Copilot Review Triage
 
@@ -31,12 +31,15 @@ on:
       - edited
       - dismissed
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 jobs:
   copilot-review-triage:
     runs-on: ubuntu-latest
     steps:
       - name: Triage Copilot review threads and approve when ready
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const dispatchPullNumber = Number(context.payload.inputs?.pull_number || 0);
