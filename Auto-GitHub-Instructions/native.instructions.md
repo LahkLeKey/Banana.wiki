@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/instructions/native.instructions.md -->
 <!-- source_commit: ef1893c -->
-<!-- synced_at_utc: 2026-04-26T22:52:17Z -->
+<!-- synced_at_utc: 2026-04-26T22:52:19Z -->
 
 ---
 name: Native C Standards
