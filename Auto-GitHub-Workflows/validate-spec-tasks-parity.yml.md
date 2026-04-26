@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/validate-spec-tasks-parity.yml -->
 <!-- source_commit: ef1893c -->
-<!-- synced_at_utc: 2026-04-26T22:52:08Z -->
+<!-- synced_at_utc: 2026-04-26T22:52:11Z -->
 
 name: validate-spec-tasks-parity
 
