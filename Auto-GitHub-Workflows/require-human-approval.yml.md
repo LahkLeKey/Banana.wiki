@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/require-human-approval.yml -->
 <!-- source_commit: ef3068c -->
-<!-- synced_at_utc: 2026-04-26T03:23:08Z -->
+<!-- synced_at_utc: 2026-04-26T03:23:10Z -->
 
 name: Require Human Approval (Automation PRs)
 
