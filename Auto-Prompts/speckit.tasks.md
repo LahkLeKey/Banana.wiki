@@ -1,0 +1,20 @@
+<!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
+<!-- source: .github/prompts/speckit.tasks.prompt.md -->
+<!-- source_commit: ef1893c -->
+<!-- synced_at_utc: 2026-04-26T22:52:08Z -->
+
+---
+name: speckit.tasks
+description: Generate an actionable, dependency-ordered tasks.md from available design artifacts.
+argument-hint: Provide the feature and planning context for task generation.
+agent: speckit.tasks
+---
+
+Run the Speckit tasks workflow.
+
+## Wiki Updater Contract
+
+- Treat this prompt as a wiki-synced contract surface: when prompt behavior, scope, assets, or acceptance criteria changes, keep the corresponding wiki snapshot current in the same SDLC run.
+- Use `scripts/workflow-sync-wiki.sh` (or SDLC orchestration wrappers) so prompt updates and wiki docs are delivered together.
+- If a prompt change introduces new automation flow, branch policy, validation step, or contract dependency, update prompt-linked wiki content before closing the change.
+

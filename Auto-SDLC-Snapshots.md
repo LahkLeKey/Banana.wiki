@@ -4,8 +4,8 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 The wiki is a human-reference publication surface.
 
-- Source commit: 9312d58
-- Synced at (UTC): 2026-04-26T03:44:51Z
+- Source commit: ef1893c
+- Synced at (UTC): 2026-04-26T22:52:08Z
 
 ## Synced Pages
 
@@ -27,6 +27,7 @@ The wiki is a human-reference publication surface.
 - [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md](Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md)
 - [Auto-GitHub-Workflows/train-not-banana-model.yml.md](Auto-GitHub-Workflows/train-not-banana-model.yml.md)
+- [Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md](Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md)
 - [Auto-GitHub/copilot-instructions.md](Auto-GitHub/copilot-instructions.md)
 - [Auto-Prompts/debug-banana-ci.md](Auto-Prompts/debug-banana-ci.md)
 - [Auto-Prompts/debug-banana-mobile-runtime.md](Auto-Prompts/debug-banana-mobile-runtime.md)
@@ -45,11 +46,20 @@ The wiki is a human-reference publication surface.
 - [Auto-Prompts/iterate-the-backlog.md](Auto-Prompts/iterate-the-backlog.md)
 - [Auto-Prompts/plan-banana-change.md](Auto-Prompts/plan-banana-change.md)
 - [Auto-Prompts/review-banana-change.md](Auto-Prompts/review-banana-change.md)
-- [Auto-Prompts/speckit.git.commit.md](Auto-Prompts/speckit.git.commit.md)
-- [Auto-Prompts/speckit.git.feature.md](Auto-Prompts/speckit.git.feature.md)
-- [Auto-Prompts/speckit.git.initialize.md](Auto-Prompts/speckit.git.initialize.md)
-- [Auto-Prompts/speckit.git.remote.md](Auto-Prompts/speckit.git.remote.md)
-- [Auto-Prompts/speckit.git.validate.md](Auto-Prompts/speckit.git.validate.md)
+- [Auto-Prompts/specify.git.commit.md](Auto-Prompts/specify.git.commit.md)
+- [Auto-Prompts/specify.git.feature.md](Auto-Prompts/specify.git.feature.md)
+- [Auto-Prompts/specify.git.initialize.md](Auto-Prompts/specify.git.initialize.md)
+- [Auto-Prompts/specify.git.remote.md](Auto-Prompts/specify.git.remote.md)
+- [Auto-Prompts/specify.git.validate.md](Auto-Prompts/specify.git.validate.md)
+- [Auto-Prompts/speckit.analyze.md](Auto-Prompts/speckit.analyze.md)
+- [Auto-Prompts/speckit.checklist.md](Auto-Prompts/speckit.checklist.md)
+- [Auto-Prompts/speckit.clarify.md](Auto-Prompts/speckit.clarify.md)
+- [Auto-Prompts/speckit.constitution.md](Auto-Prompts/speckit.constitution.md)
+- [Auto-Prompts/speckit.implement.md](Auto-Prompts/speckit.implement.md)
+- [Auto-Prompts/speckit.plan.md](Auto-Prompts/speckit.plan.md)
+- [Auto-Prompts/speckit.specify.md](Auto-Prompts/speckit.specify.md)
+- [Auto-Prompts/speckit.tasks.md](Auto-Prompts/speckit.tasks.md)
+- [Auto-Prompts/speckit.taskstoissues.md](Auto-Prompts/speckit.taskstoissues.md)
 - [Auto-Prompts/sprint.md](Auto-Prompts/sprint.md)
 - [Auto-Prompts/triage.md](Auto-Prompts/triage.md)
 - [Auto-Prompts/validate-banana-change.md](Auto-Prompts/validate-banana-change.md)

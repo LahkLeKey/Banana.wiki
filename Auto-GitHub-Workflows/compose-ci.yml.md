@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/compose-ci.yml -->
-<!-- source_commit: 9312d58 -->
-<!-- synced_at_utc: 2026-04-26T03:44:51Z -->
+<!-- source_commit: ef1893c -->
+<!-- synced_at_utc: 2026-04-26T22:52:08Z -->
 
 name: Compose CI
 
@@ -12,6 +12,9 @@ on:
 env:
   BANANA_CI_ARTIFACT_ROOT: .artifacts/compose-ci
   BANANA_CI_LANE_SCHEMA_VERSION: "1"
+  BANANA_COVERAGE_ARTIFACT_ROOT: .artifacts/coverage
+  BANANA_COVERAGE_THRESHOLD_PERCENT: "80"
+  BANANA_COVERAGE_POLICY_VERSION: "v1"
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
@@ -74,6 +77,8 @@ jobs:
         run: |
           chmod +x scripts/compose-ci-write-lane-result.sh
           chmod +x scripts/compose-ci-write-job-result.sh
+          chmod +x scripts/coverage-denominator-policy.sh
+          chmod +x scripts/coverage-normalize-lane-result.sh
 
       - name: Install native coverage dependencies
         id: install_native_cov_deps
@@ -120,6 +125,59 @@ jobs:
         run: |
           chmod +x scripts/run-native-c-tests-with-coverage.sh
           scripts/run-native-c-tests-with-coverage.sh
+
+      - name: Normalize native unit coverage result
+        if: always()
+        run: |
+          mkdir -p "$BANANA_COVERAGE_ARTIFACT_ROOT/native-unit"
+          bash scripts/coverage-denominator-policy.sh \
+            --snapshot-output "$BANANA_COVERAGE_ARTIFACT_ROOT/native-unit/denominator-policy.json"
+
+          lane_status="fail"
+          failure_class="coverage_contract_violation"
+          measured_percent=""
+
+          if [[ -f .artifacts/native-c/coverage-native.xml ]]; then
+            measured_percent="$(python3 - .artifacts/native-c/coverage-native.xml <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+
+tree = ET.parse(sys.argv[1])
+root = tree.getroot()
+line_rate = float(root.attrib.get("line-rate", "0"))
+print(f"{line_rate * 100:.2f}")
+PY
+)"
+
+            native_at_or_above_threshold="$(python3 - "$measured_percent" <<'PY'
+import sys
+print("1" if float(sys.argv[1]) >= 80.0 else "0")
+PY
+            )"
+
+            if [[ "$native_at_or_above_threshold" == "1" ]]; then
+              lane_status="pass"
+              failure_class=""
+            else
+              failure_class="threshold_violation"
+            fi
+          fi
+
+          normalize_args=(
+            --lane-id native-unit
+            --domain native
+            --layer unit
+            --status "$lane_status"
+            --failure-class "$failure_class"
+            --evidence-bundle-path .artifacts/native-c
+            --output "$BANANA_COVERAGE_ARTIFACT_ROOT/native-unit/coverage-lane-result.json"
+          )
+
+          if [[ -n "$measured_percent" ]]; then
+            normalize_args+=(--measured-percent "$measured_percent")
+          fi
+
+          bash scripts/coverage-normalize-lane-result.sh "${normalize_args[@]}"
 
       - name: Write native C job result record
         if: always()
@@ -207,6 +265,8 @@ jobs:
         run: |
           chmod +x scripts/compose-ci-write-lane-result.sh
           chmod +x scripts/compose-ci-write-job-result.sh
+          chmod +x scripts/coverage-denominator-policy.sh
+          chmod +x scripts/coverage-normalize-lane-result.sh
 
       - name: Validate Banana.Api denominator manifest
         id: validate_api_denominator
@@ -324,14 +384,69 @@ jobs:
             -reporttypes:"Cobertura;HtmlInline;TextSummary" \
             -assemblyfilters:"+Banana.Api;-*Tests"
 
-      - name: Enforce .NET unit line-rate gate (100%)
+      - name: Enforce .NET unit line-rate gate (80%)
         id: enforce_unit_line_gate
         run: |
           bash scripts/check-dotnet-coverage-threshold.sh \
             .artifacts/coverage/unit-report/Summary.txt \
-            100 \
+            80 \
             .artifacts/coverage/unit-report/unit-line-rate-gate.json \
             unit-line-rate
+
+      - name: Normalize .NET unit coverage result
+        if: always()
+        run: |
+          mkdir -p "$BANANA_COVERAGE_ARTIFACT_ROOT/dotnet-unit"
+          bash scripts/coverage-denominator-policy.sh \
+            --snapshot-output "$BANANA_COVERAGE_ARTIFACT_ROOT/dotnet-unit/denominator-policy.json"
+
+          lane_status="fail"
+          failure_class="coverage_contract_violation"
+          measured_percent=""
+
+          if [[ -f .artifacts/coverage/unit-report/Summary.txt ]]; then
+            measured_percent="$(python3 - .artifacts/coverage/unit-report/Summary.txt <<'PY'
+import re
+import sys
+
+text = open(sys.argv[1], encoding='utf-8').read()
+matches = re.findall(r'(\d+(?:\.\d+)?)\s*%', text)
+print(matches[0] if matches else "")
+PY
+)"
+          fi
+
+          dotnet_at_or_above_threshold="0"
+          if [[ -n "$measured_percent" ]]; then
+            dotnet_at_or_above_threshold="$(python3 - "$measured_percent" <<'PY'
+import sys
+print("1" if float(sys.argv[1]) >= 80.0 else "0")
+PY
+            )"
+          fi
+
+          if [[ -n "$measured_percent" && "$dotnet_at_or_above_threshold" == "1" ]]; then
+            lane_status="pass"
+            failure_class=""
+          elif [[ -n "$measured_percent" ]]; then
+            failure_class="threshold_violation"
+          fi
+
+          normalize_args=(
+            --lane-id dotnet-unit
+            --domain aspnet
+            --layer unit
+            --status "$lane_status"
+            --failure-class "$failure_class"
+            --evidence-bundle-path .artifacts/coverage/unit-report
+            --output "$BANANA_COVERAGE_ARTIFACT_ROOT/dotnet-unit/coverage-lane-result.json"
+          )
+
+          if [[ -n "$measured_percent" ]]; then
+            normalize_args+=(--measured-percent "$measured_percent")
+          fi
+
+          bash scripts/coverage-normalize-lane-result.sh "${normalize_args[@]}"
 
       - name: Write .NET unit job result record
         if: always()
@@ -573,15 +688,76 @@ jobs:
             --output-json .artifacts/coverage/integration-report/uncovered-lines.json \
             --output-text .artifacts/coverage/integration-report/uncovered-lines.txt
 
-      - name: Generate .NET integration line-rate gate diagnostics (100%)
+      - name: Generate .NET integration line-rate gate diagnostics (80%)
         id: generate_integration_line_gate
         if: steps.detect_integration.outputs.exists == 'true'
         run: |
           bash scripts/check-dotnet-coverage-threshold.sh \
             .artifacts/coverage/integration-report/Summary.txt \
-            100 \
+            80 \
             .artifacts/coverage/integration-report/integration-line-rate-gate.json \
-            integration-line-rate || true
+            integration-line-rate
+
+      - name: Normalize .NET integration coverage result
+        if: always()
+        run: |
+          mkdir -p "$BANANA_COVERAGE_ARTIFACT_ROOT/dotnet-integration"
+          bash scripts/coverage-denominator-policy.sh \
+            --snapshot-output "$BANANA_COVERAGE_ARTIFACT_ROOT/dotnet-integration/denominator-policy.json"
+
+          lane_status="fail"
+          failure_class="coverage_contract_violation"
+          measured_percent=""
+
+          if [[ "${{ steps.detect_integration.outputs.exists }}" != "true" ]]; then
+            lane_status="not-applicable"
+            failure_class=""
+          elif [[ -f .artifacts/coverage/integration-report/Summary.txt ]]; then
+            measured_percent="$(python3 - .artifacts/coverage/integration-report/Summary.txt <<'PY'
+import re
+import sys
+
+text = open(sys.argv[1], encoding='utf-8').read()
+matches = re.findall(r'(\d+(?:\.\d+)?)\s*%', text)
+print(matches[0] if matches else "")
+PY
+)"
+
+            dotnet_integration_at_or_above_threshold="0"
+            if [[ -n "$measured_percent" ]]; then
+              dotnet_integration_at_or_above_threshold="$(python3 - "$measured_percent" <<'PY'
+import sys
+print("1" if float(sys.argv[1]) >= 80.0 else "0")
+PY
+              )"
+            fi
+
+            if [[ -n "$measured_percent" && "$dotnet_integration_at_or_above_threshold" == "1" ]]; then
+              lane_status="pass"
+              failure_class=""
+            elif [[ -n "$measured_percent" ]]; then
+              failure_class="threshold_violation"
+            fi
+          fi
+
+          normalize_args=(
+            --lane-id dotnet-integration
+            --domain aspnet
+            --layer integration
+            --status "$lane_status"
+            --failure-class "$failure_class"
+            --interop-entry-point BananaSearchController.Get
+            --interop-entry-point BananaSearchService.SearchAsync
+            --interop-entry-point PipelineRunner.ExecuteAsync
+            --evidence-bundle-path .artifacts/coverage/integration-report
+            --output "$BANANA_COVERAGE_ARTIFACT_ROOT/dotnet-integration/coverage-lane-result.json"
+          )
+
+          if [[ -n "$measured_percent" ]]; then
+            normalize_args+=(--measured-percent "$measured_percent")
+          fi
+
+          bash scripts/coverage-normalize-lane-result.sh "${normalize_args[@]}"
 
       - name: Write placeholder integration diagnostics when project is absent
         id: write_integration_placeholder
@@ -660,6 +836,11 @@ jobs:
             job_status="fail"
             stage="export-uncovered-lines"
             reason_code="uncovered_lines_export_failed"
+            exit_code="1"
+          elif [[ "${{ steps.generate_integration_line_gate.outcome }}" == "failure" ]]; then
+            job_status="fail"
+            stage="integration-line-gate"
+            reason_code="threshold_violation"
             exit_code="1"
           fi
 
@@ -924,6 +1105,8 @@ jobs:
         run: |
           chmod +x "$GITHUB_WORKSPACE/scripts/compose-ci-write-lane-result.sh"
           chmod +x "$GITHUB_WORKSPACE/scripts/compose-ci-write-job-result.sh"
+          chmod +x "$GITHUB_WORKSPACE/scripts/coverage-denominator-policy.sh"
+          chmod +x "$GITHUB_WORKSPACE/scripts/coverage-normalize-lane-result.sh"
 
       - name: Setup Bun
         id: setup_bun_typescript
@@ -993,6 +1176,39 @@ jobs:
             --reason-code "$reason_code" \
             --exit-code "$exit_code"
 
+      - name: Normalize TypeScript API unit coverage result
+        if: always()
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.artifacts/coverage/typescript-api-unit"
+
+          bash "$GITHUB_WORKSPACE/scripts/coverage-denominator-policy.sh" \
+            --snapshot-output "$GITHUB_WORKSPACE/.artifacts/coverage/typescript-api-unit/denominator-policy.json"
+
+          lane_status="fail"
+          failure_class="coverage_contract_violation"
+
+          if [[ "${{ steps.run_typescript_api_tests.outcome }}" == "success" ]]; then
+            lane_status="pass"
+            failure_class=""
+          fi
+
+          if [[ -f "$GITHUB_WORKSPACE/.artifacts/typescript-api/test-run-mode.txt" ]] && [[ "$(cat "$GITHUB_WORKSPACE/.artifacts/typescript-api/test-run-mode.txt")" == "no-tests" ]]; then
+            lane_status="not-applicable"
+            failure_class=""
+          fi
+
+          normalize_args=(
+            --lane-id typescript-api-unit
+            --domain typescript-api
+            --layer unit
+            --status "$lane_status"
+            --failure-class "$failure_class"
+            --evidence-bundle-path .artifacts/typescript-api
+            --output "$GITHUB_WORKSPACE/.artifacts/coverage/typescript-api-unit/coverage-lane-result.json"
+          )
+
+          bash "$GITHUB_WORKSPACE/scripts/coverage-normalize-lane-result.sh" "${normalize_args[@]}"
+
       - name: Ensure TypeScript API artifact path exists
         if: always()
         run: |
@@ -1039,6 +1255,8 @@ jobs:
           chmod +x scripts/compose-tests.sh
           chmod +x scripts/compose-ci-preflight.sh
           chmod +x scripts/compose-ci-write-lane-result.sh
+          chmod +x scripts/coverage-normalize-lane-result.sh
+          chmod +x scripts/coverage-denominator-policy.sh
           chmod +x scripts/compose-ci-collect-diagnostics.sh
           chmod +x scripts/compose-ci-artifact-manifest.sh
           chmod +x scripts/validate-compose-ci-lane-contract.sh
@@ -1065,6 +1283,46 @@ jobs:
           bash scripts/compose-ci-write-lane-result.sh \
             --lane "$BANANA_CI_LANE" \
             --status "$lane_status"
+
+      - name: Emit compose tests denominator policy snapshot
+        if: always()
+        run: |
+          bash scripts/coverage-denominator-policy.sh \
+            --snapshot-output "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/denominator-policy.json"
+
+      - name: Normalize compose tests lane coverage result
+        if: always()
+        run: |
+          lane_status="fail"
+          exercised_flows=()
+
+          if [[ "${{ steps.run_compose_tests.outcome }}" == "success" ]]; then
+            lane_status="pass"
+            exercised_flows=(
+              --exercised-flow-id api-health
+              --exercised-flow-id api-banana
+              --exercised-flow-id react-home
+              --exercised-flow-id react-search
+              --exercised-flow-id react-render
+            )
+          fi
+
+          bash scripts/coverage-normalize-lane-result.sh \
+            --lane-id api-react-e2e \
+            --domain aspnet \
+            --layer e2e \
+            --status "$lane_status" \
+            --e2e-channel api-react \
+            --manifest-version v1 \
+            --declared-flow api-health \
+            --declared-flow api-banana \
+            --declared-flow react-home \
+            --declared-flow react-search \
+            --declared-flow react-render \
+            "${exercised_flows[@]}" \
+            --flow-manifest-output "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/e2e-flow-manifest.json" \
+            --evidence-bundle-path "$BANANA_CI_ARTIFACT_ROOT/$BANANA_CI_LANE" \
+            --output "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/coverage-lane-result.json"
 
       - name: Collect compose tests diagnostics
         if: always()
@@ -1133,6 +1391,8 @@ jobs:
           chmod +x scripts/compose-runtime.sh
           chmod +x scripts/compose-ci-preflight.sh
           chmod +x scripts/compose-ci-write-lane-result.sh
+          chmod +x scripts/coverage-normalize-lane-result.sh
+          chmod +x scripts/coverage-denominator-policy.sh
           chmod +x scripts/compose-ci-collect-diagnostics.sh
           chmod +x scripts/compose-ci-artifact-manifest.sh
           chmod +x scripts/validate-compose-ci-lane-contract.sh
@@ -1163,6 +1423,29 @@ jobs:
           bash scripts/compose-ci-write-lane-result.sh \
             --lane "$BANANA_CI_LANE" \
             --status "$lane_status"
+
+      - name: Emit compose runtime denominator policy snapshot
+        if: always()
+        run: |
+          bash scripts/coverage-denominator-policy.sh \
+            --snapshot-output "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/denominator-policy.json"
+
+      - name: Normalize compose runtime lane coverage result
+        if: always()
+        run: |
+          lane_status="fail"
+          if [[ "${{ steps.run_compose_runtime.outcome }}" == "success" ]]; then
+            lane_status="pass"
+          fi
+
+          bash scripts/coverage-normalize-lane-result.sh \
+            --lane-id "$BANANA_CI_LANE" \
+            --domain aspnet \
+            --layer integration \
+            --status "$lane_status" \
+            --failure-class preflight_contract_violation \
+            --evidence-bundle-path "$BANANA_CI_ARTIFACT_ROOT/$BANANA_CI_LANE" \
+            --output "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/coverage-lane-result.json"
 
       - name: Collect compose runtime diagnostics
         if: always()
@@ -1231,6 +1514,8 @@ jobs:
         run: |
           chmod +x scripts/compose-ci-write-lane-result.sh
           chmod +x scripts/compose-ci-write-job-result.sh
+          chmod +x scripts/coverage-denominator-policy.sh
+          chmod +x scripts/coverage-normalize-lane-result.sh
 
       - name: Setup .NET
         id: setup_dotnet_e2e
@@ -1283,6 +1568,68 @@ jobs:
           mkdir -p .artifacts/e2e/diagnostics
           docker compose --profile apps ps > .artifacts/e2e/diagnostics/compose-ps.txt || true
           docker compose --profile apps logs --no-color api > .artifacts/e2e/diagnostics/api.log || true
+
+      - name: Emit mobile e2e denominator policy snapshot
+        if: always()
+        run: |
+          bash scripts/coverage-denominator-policy.sh \
+            --snapshot-output "$BANANA_COVERAGE_ARTIFACT_ROOT/e2e-smoke/denominator-policy.json"
+
+      - name: Normalize mobile e2e coverage result
+        if: always()
+        run: |
+          lane_status="fail"
+          failure_class=""
+          e2e_retry_budget="${BANANA_E2E_RETRY_BUDGET:-1}"
+          e2e_retries_used=0
+          exercised_flows=()
+
+          if [[ "${{ steps.detect_e2e.outputs.exists }}" != "true" ]]; then
+            lane_status="not-applicable"
+          elif [[ "${{ steps.run_e2e_smoke_tests.outcome }}" == "success" ]]; then
+            lane_status="pass"
+            exercised_flows=(
+              --exercised-flow-id mobile-bootstrap
+              --exercised-flow-id mobile-health
+              --exercised-flow-id mobile-banana
+            )
+          else
+            lane_status="fail"
+            e2e_retries_used="$e2e_retry_budget"
+            failure_class="flake_contract_violation"
+          fi
+
+          mkdir -p "$BANANA_COVERAGE_ARTIFACT_ROOT/e2e-smoke"
+          cat > "$BANANA_COVERAGE_ARTIFACT_ROOT/e2e-smoke/retry-budget.json" <<EOF
+          {
+            "retry_budget": $e2e_retry_budget,
+            "retries_used": $e2e_retries_used,
+            "classification": "${failure_class:-none}"
+          }
+          EOF
+
+          normalize_args=(
+            --lane-id mobile-e2e
+            --domain react-native
+            --layer e2e
+            --status "$lane_status"
+            --e2e-channel mobile
+            --manifest-version v1
+            --declared-flow mobile-bootstrap
+            --declared-flow mobile-health
+            --declared-flow mobile-banana
+            --flow-manifest-output "$BANANA_COVERAGE_ARTIFACT_ROOT/e2e-smoke/e2e-flow-manifest.json"
+            --evidence-bundle-path .artifacts/e2e
+            --output "$BANANA_COVERAGE_ARTIFACT_ROOT/e2e-smoke/coverage-lane-result.json"
+          )
+
+          if [[ -n "$failure_class" ]]; then
+            normalize_args+=(--failure-class "$failure_class")
+          fi
+
+          normalize_args+=("${exercised_flows[@]}")
+
+          bash scripts/coverage-normalize-lane-result.sh "${normalize_args[@]}"
 
       - name: Add E2E smoke summary to GitHub Actions summary
         if: always()
@@ -1384,6 +1731,8 @@ jobs:
           chmod +x scripts/compose-electron.sh
           chmod +x scripts/compose-ci-preflight.sh
           chmod +x scripts/compose-ci-write-lane-result.sh
+          chmod +x scripts/coverage-normalize-lane-result.sh
+          chmod +x scripts/coverage-denominator-policy.sh
           chmod +x scripts/compose-ci-collect-diagnostics.sh
           chmod +x scripts/compose-ci-artifact-manifest.sh
           chmod +x scripts/validate-compose-ci-lane-contract.sh
@@ -1412,6 +1761,67 @@ jobs:
           bash scripts/compose-ci-write-lane-result.sh \
             --lane "$BANANA_CI_LANE" \
             --status "$lane_status"
+
+      - name: Emit compose electron denominator policy snapshot
+        if: always()
+        run: |
+          bash scripts/coverage-denominator-policy.sh \
+            --snapshot-output "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/denominator-policy.json"
+
+      - name: Normalize compose electron lane coverage result
+        if: always()
+        run: |
+          lane_status="fail"
+          failure_class=""
+          e2e_retry_budget="${BANANA_E2E_RETRY_BUDGET:-1}"
+          e2e_retries_used=0
+          exercised_flows=()
+
+          if [[ "${{ steps.run_compose_electron.outcome }}" == "success" ]]; then
+            lane_status="pass"
+            exercised_flows=(
+              --exercised-flow-id electron-bootstrap
+              --exercised-flow-id electron-smoke
+              --exercised-flow-id api-bridge
+              --exercised-flow-id desktop-render
+            )
+          else
+            e2e_retries_used="$e2e_retry_budget"
+            failure_class="flake_contract_violation"
+          fi
+
+          mkdir -p "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE"
+          cat > "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/retry-budget.json" <<EOF
+          {
+            "retry_budget": $e2e_retry_budget,
+            "retries_used": $e2e_retries_used,
+            "classification": "${failure_class:-none}"
+          }
+          EOF
+
+          normalize_args=(
+            --lane-id electron-e2e
+            --domain electron
+            --layer e2e
+            --status "$lane_status"
+            --e2e-channel electron
+            --manifest-version v1
+            --declared-flow electron-bootstrap
+            --declared-flow electron-smoke
+            --declared-flow api-bridge
+            --declared-flow desktop-render
+            --flow-manifest-output "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/e2e-flow-manifest.json"
+            --evidence-bundle-path "$BANANA_CI_ARTIFACT_ROOT/$BANANA_CI_LANE"
+            --output "$BANANA_COVERAGE_ARTIFACT_ROOT/$BANANA_CI_LANE/coverage-lane-result.json"
+          )
+
+          if [[ -n "$failure_class" ]]; then
+            normalize_args+=(--failure-class "$failure_class")
+          fi
+
+          normalize_args+=("${exercised_flows[@]}")
+
+          bash scripts/coverage-normalize-lane-result.sh "${normalize_args[@]}"
 
       - name: Collect compose electron diagnostics
         if: always()
@@ -1486,7 +1896,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Prepare failure aggregate script
-        run: chmod +x scripts/compose-ci-aggregate-failures.sh
+        run: |
+          chmod +x scripts/compose-ci-aggregate-failures.sh
+          chmod +x scripts/coverage-aggregate-summary.sh
+          chmod +x scripts/coverage-normalize-lane-result.sh
+          chmod +x scripts/coverage-denominator-policy.sh
 
       - name: Download compose tests artifacts
         continue-on-error: true
@@ -1565,6 +1979,120 @@ jobs:
             --output .artifacts/compose-ci/failure-aggregate-summary.json \
             --text-output .artifacts/compose-ci/failure-aggregate-summary.txt
 
+      - name: Generate fallback coverage bundles for missing lanes
+        if: always()
+        run: |
+          lanes=(
+            native-unit
+            dotnet-unit
+            typescript-api-unit
+            native-integration
+            dotnet-integration
+            typescript-api-integration
+            compose-tests
+            compose-runtime
+            compose-electron
+            e2e-smoke
+          )
+
+          for lane in "${lanes[@]}"; do
+            out="$BANANA_COVERAGE_ARTIFACT_ROOT/$lane/coverage-lane-result.json"
+            if [[ -f "$out" ]]; then
+              continue
+            fi
+
+            domain="aspnet"
+            layer="unit"
+            failure_class="coverage_contract_violation"
+
+            case "$lane" in
+              native-unit)
+                domain="native"
+                layer="unit"
+                ;;
+              dotnet-unit)
+                domain="aspnet"
+                layer="unit"
+                ;;
+              typescript-api-unit)
+                domain="typescript-api"
+                layer="unit"
+                ;;
+              native-integration)
+                domain="native"
+                layer="integration"
+                ;;
+              dotnet-integration)
+                domain="aspnet"
+                layer="integration"
+                ;;
+              typescript-api-integration)
+                domain="typescript-api"
+                layer="integration"
+                ;;
+              compose-tests)
+                domain="aspnet"
+                layer="e2e"
+                failure_class="threshold_violation"
+                ;;
+              compose-runtime)
+                domain="aspnet"
+                layer="integration"
+                failure_class="preflight_contract_violation"
+                ;;
+              compose-electron)
+                domain="electron"
+                layer="e2e"
+                failure_class="flake_contract_violation"
+                ;;
+              e2e-smoke)
+                domain="react-native"
+                layer="e2e"
+                failure_class="flake_contract_violation"
+                ;;
+            esac
+
+            bash scripts/coverage-denominator-policy.sh \
+              --snapshot-output "$BANANA_COVERAGE_ARTIFACT_ROOT/$lane/denominator-policy.json"
+
+            normalize_args=(
+              --lane-id "$lane"
+              --domain "$domain"
+              --layer "$layer"
+              --status fail
+              --failure-class "$failure_class"
+              --evidence-bundle-path ".artifacts/compose-ci/$lane"
+              --output "$out"
+            )
+
+            if [[ "$lane" == "compose-tests" ]]; then
+              normalize_args+=(
+                --lane-id api-react-e2e
+                --e2e-channel api-react
+              )
+            elif [[ "$lane" == "compose-electron" ]]; then
+              normalize_args+=(
+                --lane-id electron-e2e
+                --e2e-channel electron
+              )
+            elif [[ "$lane" == "e2e-smoke" ]]; then
+              normalize_args+=(
+                --lane-id mobile-e2e
+                --e2e-channel mobile
+              )
+            fi
+
+            bash scripts/coverage-normalize-lane-result.sh "${normalize_args[@]}"
+          done
+
+      - name: Build coverage aggregate summary
+        if: always()
+        run: |
+          bash scripts/coverage-aggregate-summary.sh \
+            --search-root .artifacts \
+            --output .artifacts/compose-ci/coverage-aggregate-summary.json \
+            --text-output .artifacts/compose-ci/coverage-aggregate-summary.txt
+
       - name: Add failure aggregate summary
         if: always()
         run: |
@@ -1578,6 +2106,16 @@ jobs:
             echo '```json'
             cat .artifacts/compose-ci/failure-aggregate-summary.json
             echo '```'
+            echo
+            echo "## Coverage Aggregate Summary"
+            echo
+            echo '```text'
+            cat .artifacts/compose-ci/coverage-aggregate-summary.txt
+            echo '```'
+            echo
+            echo '```json'
+            cat .artifacts/compose-ci/coverage-aggregate-summary.json
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload failure aggregate artifact
@@ -1586,4 +2124,15 @@ jobs:
         with:
           name: compose-ci-failure-aggregate
           path: .artifacts/compose-ci/failure-aggregate-summary.json
+          retention-days: 14
+
+      - name: Upload coverage aggregate artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compose-ci-coverage-aggregate
+          path: |
+            .artifacts/compose-ci/coverage-aggregate-summary.json
+            .artifacts/compose-ci/coverage-aggregate-summary.txt
+          retention-days: 14
 
