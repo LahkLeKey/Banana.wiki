@@ -1,6 +1,8 @@
 # Human Reading Guide
 
 This section highlights human-oriented wiki pages and operational references.
+Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
+Use this wiki as human reference only.
 
 ## Start Here
 
@@ -10,7 +12,6 @@ This section highlights human-oriented wiki pages and operational references.
 
 ## Human-Curated Pages
 
-- [AI-Customization-Map.md](AI-Customization-Map.md)
 - [Architecture-Diagrams.md](Architecture-Diagrams.md)
 - [Build-Run-Test-Commands.md](Build-Run-Test-Commands.md)
 - [CI-Compose-Notes.md](CI-Compose-Notes.md)

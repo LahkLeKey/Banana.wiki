@@ -73,6 +73,9 @@ Use these boundaries when asking an agent to make changes:
 - [AI-Audit-Trails.md](AI-Audit-Trails.md)
 - [Auto-SDLC-Snapshots.md](Auto-SDLC-Snapshots.md)
 
-- Source commit: 3fb1207
-- Synced at (UTC): 2026-04-25T19:15:28Z
+- Canonical AI wiki source: .specify/wiki/human-reference
+- Wiki role: human-reference publication
+
+- Source commit: b440b43
+- Synced at (UTC): 2026-04-26T03:07:54Z
 <!-- AUTO-SYNC-WIKI-NAV END -->
