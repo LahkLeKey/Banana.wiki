@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/train-not-banana-model.yml -->
-<!-- source_commit: ef1893c -->
-<!-- synced_at_utc: 2026-04-26T22:52:21Z -->
+<!-- source_commit: 0730f0c -->
+<!-- synced_at_utc: 2026-04-27T05:05:08Z -->
 
 name: Train Not-Banana Model
 
@@ -131,6 +131,8 @@ on:
       - data/not-banana/**
       - '!data/not-banana/model-release-history/**'
       - scripts/train-not-banana-model.py
+      - scripts/training_session_store.py
+      - scripts/validate-training-session-schema.py
       - scripts/validate-not-banana-runtime-contract.py
       - scripts/manage-not-banana-model-image.py
       - scripts/workflow-persist-registry-history-pr.sh
@@ -296,6 +298,11 @@ jobs:
           MODEL_OUTPUT_DIR="artifacts/not-banana-model/${BANANA_RELEASE_ID}"
           python scripts/validate-not-banana-runtime-contract.py \
             --model-dir "$MODEL_OUTPUT_DIR"
+
+      - name: Validate persisted training-session schema (${{ matrix.release_id }})
+        run: |
+          python scripts/validate-training-session-schema.py \
+            data/not-banana/sessions/history.jsonl
 
       - name: Print metrics (${{ matrix.release_id }})
         env:
@@ -569,6 +576,11 @@ jobs:
         run: |
           python scripts/validate-not-banana-runtime-contract.py \
             --model-dir artifacts/not-banana-model
+
+      - name: Validate deterministic persisted session schema
+        run: |
+          python scripts/validate-training-session-schema.py \
+            data/not-banana/sessions/history.jsonl
 
       - name: Stage generated header next to native source
         run: |

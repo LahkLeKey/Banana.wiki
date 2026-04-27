@@ -4,8 +4,8 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 The wiki is a human-reference publication surface.
 
-- Source commit: ef1893c
-- Synced at (UTC): 2026-04-26T22:52:21Z
+- Source commit: 0730f0c
+- Synced at (UTC): 2026-04-27T05:05:08Z
 
 ## Synced Pages
 
@@ -64,4 +64,5 @@ The wiki is a human-reference publication surface.
 - [Auto-Prompts/triage.md](Auto-Prompts/triage.md)
 - [Auto-Prompts/validate-banana-change.md](Auto-Prompts/validate-banana-change.md)
 - [Auto-README.md](Auto-README.md)
+- [api-parity-governance.md](api-parity-governance.md)
 

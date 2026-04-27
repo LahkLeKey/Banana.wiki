@@ -1,23 +1,15 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: README.md -->
-<!-- source_commit: ef1893c -->
-<!-- synced_at_utc: 2026-04-26T22:52:21Z -->
+<!-- source_commit: 0730f0c -->
+<!-- synced_at_utc: 2026-04-27T05:05:08Z -->
 
 # Banana
 
 Pass the Banana from native C into API, desktop, web, and mobile channels.
 
-This repo is a practical playground for one core idea: keep domain behavior in native C, then project it cleanly into multiple runtimes without rewriting business logic per app.
+> This repo is a practical playground for one core idea: keep domain behavior in native C, then project it cleanly into multiple runtimes without rewriting business logic per app.
 
-| Payload (text)                                             | banana_score | label       |
-|------------------------------------------------------------|--------------|-------------|
-| `ripe banana peel smoothie banana bunch banana bread`      | ~0.9507      | banana      |
-| `banana banana banana banana banana banana banana banana`  | ~0.9441      | banana      |
-| `yellow fruit on the counter maybe`                        | ~0.8287      | banana      |
-| `""` (empty)                                               | ~0.6454      | banana      |
-| `yellow plastic toy shaped like a banana` (decoy)          | ~0.4404      | not_banana  |
-| `plastic engine oil junk waste motor oil`                  | ~0.0782      | not_banana  |
-
+<img width="1114" height="1799" alt="image" src="https://github.com/user-attachments/assets/d7083e98-551a-48f1-8125-2f2af567ae83" />
 
 ## Learn More
 
@@ -26,6 +18,34 @@ This repo is a practical playground for one core idea: keep domain behavior in n
 - Build/test command index: `.wiki/Build-Run-Test-Commands.md`
 
 > Banana is a prototype for Poly: a polymorphic, multi-platform runtime approach where core behavior starts in C and can be projected into API, desktop, frontend, and mobile delivery channels.
+
+## Compose Run Profiles (Deterministic Local Runtime)
+
+Canonical local runtime orchestration uses `scripts/compose-run-profile.sh`.
+
+Examples:
+
+```bash
+# Primary API/runtime profile
+bash scripts/compose-run-profile.sh --profile runtime --action up
+bash scripts/compose-profile-ready.sh --profile runtime
+
+# Apps profile
+bash scripts/compose-run-profile.sh --profile apps --action up
+bash scripts/compose-run-profile.sh --profile apps --action down
+
+# Electron desktop profile
+bash scripts/compose-run-profile.sh --profile electron-desktop --action up --service electron-desktop
+
+# Mobile Android profile
+bash scripts/compose-run-profile.sh --profile mobile --action up --service android-emulator
+```
+
+Determinism check for repeat runs:
+
+```bash
+bash scripts/validate-compose-run-profiles.sh --profile runtime --attempts 3
+```
 
 ## Coverage 80 One-Pass Triage Checklist
 

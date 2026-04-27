@@ -22,6 +22,7 @@ Use this wiki as human reference only.
 - [Repository-Layout.md](Repository-Layout.md)
 - [WSL2-Mobile-Runtime-Channels.md](WSL2-Mobile-Runtime-Channels.md)
 - [Why-We-Use-A-Wrapper.md](Why-We-Use-A-Wrapper.md)
+- [api-parity-governance.md](api-parity-governance.md)
 
 ## AI Audit Trails
 
