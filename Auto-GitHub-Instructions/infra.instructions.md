@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/instructions/infra.instructions.md -->
 <!-- source_commit: 7bbe510 -->
-<!-- synced_at_utc: 2026-05-02T04:46:34Z -->
+<!-- synced_at_utc: 2026-05-02T04:46:36Z -->
 
 ---
 name: Infrastructure And Delivery Standards
