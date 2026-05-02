@@ -1,12 +1,14 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-autonomous-self-training-cycle.yml -->
-<!-- source_commit: 6531d63 -->
-<!-- synced_at_utc: 2026-05-02T04:48:30Z -->
+<!-- source_commit: 462195e -->
+<!-- synced_at_utc: 2026-05-02T05:17:45Z -->
 
 name: Orchestrate Autonomous Self-Training Cycle
 
 permissions:
+  actions: read
   contents: write
+  issues: write
   pull-requests: write
 
 on:
@@ -44,6 +46,75 @@ on:
         options:
           - "true"
           - "false"
+      sdlc_mode:
+        description: SDLC run mode (`incremental` default or `spec-drain`)
+        required: false
+        default: "incremental"
+        type: choice
+        options:
+          - "incremental"
+          - "spec-drain"
+      autonomy_stop:
+        description: Emergency stop flag for autonomous spec-drain mode
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      spec_drain_state_path:
+        description: Optional explicit path for spec-drain checkpoint state JSON
+        required: false
+        default: ""
+      auto_debug_ci:
+        description: In spec-drain mode, inspect failed CI runs and scaffold follow-up specs
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      ci_idea_budget:
+        description: Maximum number of autonomous CI follow-up specs to scaffold per run
+        required: false
+        default: "3"
+      open_ci_issues:
+        description: Open/link GitHub issues for failed CI runs during autonomous follow-up
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      ci_issue_labels:
+        description: Labels for autonomous CI follow-up issues (comma-separated)
+        required: false
+        default: "automation,ci,triage,agent:workflow-agent"
+      ci_issue_title_prefix:
+        description: Prefix used for autonomous CI follow-up issue titles
+        required: false
+        default: "CI Auto-Debug"
+      ci_log_excerpt_lines:
+        description: Number of trailing failed-log lines to include in issue body
+        required: false
+        default: "120"
+      enable_auto_merge:
+        description: Enable auto-merge for generated PRs
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      auto_merge_method:
+        description: Auto-merge method (squash, merge, rebase)
+        required: false
+        default: "squash"
+        type: choice
+        options:
+          - "squash"
+          - "merge"
+          - "rebase"
   schedule:
     - cron: "30 5,11,17 * * 1-5"
   pull_request_target:
@@ -67,6 +138,18 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       BANANA_REQUIRED_HUMAN_REVIEWER: LahkLeKey
       BANANA_SDLC_ID: autonomous-self-train
+      BANANA_SDLC_MODE: ${{ github.event.inputs.sdlc_mode || 'incremental' }}
+      BANANA_AUTONOMY_STOP: ${{ github.event.inputs.autonomy_stop || 'false' }}
+      BANANA_SDLC_DRAIN_STATE_PATH: ${{ github.event.inputs.spec_drain_state_path || '' }}
+      BANANA_SDLC_AUTO_DEBUG_CI: ${{ github.event.inputs.auto_debug_ci || 'true' }}
+      BANANA_SDLC_AUTO_SCAFFOLD_SPECS: ${{ github.event.inputs.auto_debug_ci || 'true' }}
+      BANANA_SDLC_CI_IDEA_BUDGET: ${{ github.event.inputs.ci_idea_budget || '3' }}
+      BANANA_SDLC_CI_OPEN_ISSUES: ${{ github.event.inputs.open_ci_issues || 'true' }}
+      BANANA_SDLC_CI_ISSUE_LABELS: ${{ github.event.inputs.ci_issue_labels || 'automation,ci,triage,agent:workflow-agent' }}
+      BANANA_SDLC_CI_ISSUE_TITLE_PREFIX: ${{ github.event.inputs.ci_issue_title_prefix || 'CI Auto-Debug' }}
+      BANANA_SDLC_CI_LOG_EXCERPT_LINES: ${{ github.event.inputs.ci_log_excerpt_lines || '120' }}
+      BANANA_ENABLE_AUTO_MERGE: ${{ github.event.inputs.enable_auto_merge || 'true' }}
+      BANANA_AUTO_MERGE_METHOD: ${{ github.event.inputs.auto_merge_method || 'squash' }}
       BANANA_SDLC_INCREMENT_PLAN_MODEL: native-deterministic-agent-pulse
       BANANA_SDLC_INCREMENT_PLAN_JSON: ${{ github.event.inputs.incremental_plan_json || '' }}
       BANANA_SDLC_INCREMENT_CATALOG_PATH: docs/automation/agent-pulse/autonomous-self-training-default-increments.json

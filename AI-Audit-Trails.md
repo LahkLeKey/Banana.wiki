@@ -4,8 +4,8 @@ This section indexes pages generated or synced by automation for traceability an
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 Treat this wiki as a human-reference publication layer.
 
-- Source commit: 6531d63
-- Synced at (UTC): 2026-05-02T04:48:30Z
+- Source commit: 462195e
+- Synced at (UTC): 2026-05-02T05:17:45Z
 
 ## Primary Audit Pages
 
@@ -21,14 +21,21 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Instructions/native.instructions.md](Auto-GitHub-Instructions/native.instructions.md)
 - [Auto-GitHub-Instructions/testing.instructions.md](Auto-GitHub-Instructions/testing.instructions.md)
 - [Auto-GitHub-Workflows/ai-contract-guard.yml.md](Auto-GitHub-Workflows/ai-contract-guard.yml.md)
+- [Auto-GitHub-Workflows/backup-dr.yml.md](Auto-GitHub-Workflows/backup-dr.yml.md)
+- [Auto-GitHub-Workflows/batch5-ci.yml.md](Auto-GitHub-Workflows/batch5-ci.yml.md)
 - [Auto-GitHub-Workflows/compose-ci.yml.md](Auto-GitHub-Workflows/compose-ci.yml.md)
 - [Auto-GitHub-Workflows/container-multi-arch.yml.md](Auto-GitHub-Workflows/container-multi-arch.yml.md)
 - [Auto-GitHub-Workflows/copilot-review-triage.yml.md](Auto-GitHub-Workflows/copilot-review-triage.yml.md)
+- [Auto-GitHub-Workflows/helm-lint.yml.md](Auto-GitHub-Workflows/helm-lint.yml.md)
+- [Auto-GitHub-Workflows/load-testing.yml.md](Auto-GitHub-Workflows/load-testing.yml.md)
 - [Auto-GitHub-Workflows/migration-discipline.yml.md](Auto-GitHub-Workflows/migration-discipline.yml.md)
+- [Auto-GitHub-Workflows/mutation-testing.yml.md](Auto-GitHub-Workflows/mutation-testing.yml.md)
 - [Auto-GitHub-Workflows/native-abi-check.yml.md](Auto-GitHub-Workflows/native-abi-check.yml.md)
 - [Auto-GitHub-Workflows/native-cross-platform.yml.md](Auto-GitHub-Workflows/native-cross-platform.yml.md)
+- [Auto-GitHub-Workflows/native-pgo.yml.md](Auto-GitHub-Workflows/native-pgo.yml.md)
 - [Auto-GitHub-Workflows/native-sanitizers.yml.md](Auto-GitHub-Workflows/native-sanitizers.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md)
+- [Auto-GitHub-Workflows/orchestrate-autonomous-spec-drain.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-spec-drain.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md](Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-neuro-consolidation.yml.md](Auto-GitHub-Workflows/orchestrate-neuro-consolidation.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-neuro-git-event-training.yml.md](Auto-GitHub-Workflows/orchestrate-neuro-git-event-training.yml.md)
@@ -39,11 +46,16 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md](Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md)
 - [Auto-GitHub-Workflows/sbom-and-signing.yml.md](Auto-GitHub-Workflows/sbom-and-signing.yml.md)
+- [Auto-GitHub-Workflows/sentry-source-maps.yml.md](Auto-GitHub-Workflows/sentry-source-maps.yml.md)
 - [Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md](Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md)
 - [Auto-GitHub-Workflows/spec-076-078-080-097.yml.md](Auto-GitHub-Workflows/spec-076-078-080-097.yml.md)
+- [Auto-GitHub-Workflows/synthetic-monitoring.yml.md](Auto-GitHub-Workflows/synthetic-monitoring.yml.md)
 - [Auto-GitHub-Workflows/train-joint-pipeline.yml.md](Auto-GitHub-Workflows/train-joint-pipeline.yml.md)
 - [Auto-GitHub-Workflows/train-not-banana-model.yml.md](Auto-GitHub-Workflows/train-not-banana-model.yml.md)
+- [Auto-GitHub-Workflows/turbo-ci.yml.md](Auto-GitHub-Workflows/turbo-ci.yml.md)
 - [Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md](Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md)
+- [Auto-GitHub-Workflows/vault-smoke.yml.md](Auto-GitHub-Workflows/vault-smoke.yml.md)
+- [Auto-GitHub-Workflows/web-vitals-budget.yml.md](Auto-GitHub-Workflows/web-vitals-budget.yml.md)
 - [Auto-GitHub-Workflows/wiki-lint.yml.md](Auto-GitHub-Workflows/wiki-lint.yml.md)
 - [Auto-GitHub/copilot-instructions.md](Auto-GitHub/copilot-instructions.md)
 - [Auto-Prompts/debug-banana-ci.md](Auto-Prompts/debug-banana-ci.md)
