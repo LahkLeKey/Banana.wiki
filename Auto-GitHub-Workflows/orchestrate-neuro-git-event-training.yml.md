@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-neuro-git-event-training.yml -->
-<!-- source_commit: 40dc222 -->
-<!-- synced_at_utc: 2026-05-02T08:04:03Z -->
+<!-- source_commit: 079d32b -->
+<!-- synced_at_utc: 2026-05-02T17:13:13Z -->
 
 name: Orchestrate Neuro Git-Event Training
 
@@ -155,7 +155,7 @@ jobs:
         env:
           BANANA_NEURO_MODEL: ${{ matrix.model }}
           BANANA_NEURO_TRIGGER: git-event
-          BANANA_PR_LABELS: "automation,model-training,speckit-driven,agent:banana-classifier-agent"
+          BANANA_PR_LABELS: automation,model-training,speckit-driven,agent:banana-classifier-agent
         run: |
           bash scripts/neuro/open-evidence-pr.sh
 

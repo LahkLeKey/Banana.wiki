@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/copilot-review-triage.yml -->
-<!-- source_commit: 40dc222 -->
-<!-- synced_at_utc: 2026-05-02T08:04:03Z -->
+<!-- source_commit: 079d32b -->
+<!-- synced_at_utc: 2026-05-02T17:13:13Z -->
 
 name: Copilot Review Triage
 
@@ -665,13 +665,6 @@ jobs:
               await upsertSummaryComment(
                 `${summaryMarker}\n## Copilot Review Triage\n\n${unresolved.length} unresolved Copilot review thread(s) still need triage before automated approval.\n\n${lines.join("\n")}\n\n### Suggestion Issues\n${issueLines.length > 0 ? issueLines.join("\n") : "- No suggestion issues were generated."}\n${dispatchWarningLines.length > 0 ? `\n### Dispatch Warnings\n${dispatchWarningLines.join("\n")}\n` : ""}`
               );
-
-              if (hasCopilotBypassLabel) {
-                core.warning(
-                  `Copilot review triage found ${unresolved.length} unresolved finding(s); bypass labels are present so triage issues were synchronized and the check will not block this autonomous cycle.`
-                );
-                return;
-              }
 
               core.setFailed(
                 `Copilot review triage has ${unresolved.length} unresolved finding(s). Suggestion issues have been synchronized for incremental remediation.`

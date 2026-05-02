@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/spec-054-068-069-audit-streaming.yml -->
-<!-- source_commit: 40dc222 -->
-<!-- synced_at_utc: 2026-05-02T08:04:03Z -->
+<!-- source_commit: 079d32b -->
+<!-- synced_at_utc: 2026-05-02T17:13:13Z -->
 
 name: "spec-054-068-069: SSE streaming, rate-limiting & audit log"
 
@@ -55,10 +55,10 @@ jobs:
           dotnet-version: "8.0.x"
 
       - name: Restore
-        run: dotnet restore Banana.Api.csproj
+        run: dotnet restore
 
       - name: Build
-        run: dotnet build Banana.Api.csproj --no-restore --configuration Release
+        run: dotnet build --no-restore --configuration Release
 
   aspnet-unit-tests:
     name: "ASP.NET — unit tests"
