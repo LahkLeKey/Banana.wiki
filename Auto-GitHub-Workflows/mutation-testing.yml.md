@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/mutation-testing.yml -->
-<!-- source_commit: ca6be86 -->
-<!-- synced_at_utc: 2026-05-02T18:07:03Z -->
+<!-- source_commit: e4a9345 -->
+<!-- synced_at_utc: 2026-05-02T19:47:38Z -->
 
 name: Mutation Testing
 on:
