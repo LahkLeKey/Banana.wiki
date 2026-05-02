@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/api-parity-governance.md -->
 <!-- source_commit: c2858c6 -->
-<!-- synced_at_utc: 2026-05-02T02:42:02Z -->
+<!-- synced_at_utc: 2026-05-02T02:42:11Z -->
 
 # API Parity Governance
 
