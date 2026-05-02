@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/native-pgo.yml -->
 <!-- source_commit: 9cb4661 -->
-<!-- synced_at_utc: 2026-05-02T21:02:09Z -->
+<!-- synced_at_utc: 2026-05-02T21:02:11Z -->
 
 name: Native PGO Build
 on:
