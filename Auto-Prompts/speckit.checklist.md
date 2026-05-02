@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/speckit.checklist.prompt.md -->
-<!-- source_commit: 528a0be -->
-<!-- synced_at_utc: 2026-05-02T05:39:13Z -->
+<!-- source_commit: 237e7ea -->
+<!-- synced_at_utc: 2026-05-02T05:41:35Z -->
 
 ---
 name: speckit.checklist
