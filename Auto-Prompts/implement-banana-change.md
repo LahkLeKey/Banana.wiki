@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/implement-banana-change.prompt.md -->
-<!-- source_commit: fcd50a2 -->
-<!-- synced_at_utc: 2026-05-02T07:53:41Z -->
+<!-- source_commit: 40dc222 -->
+<!-- synced_at_utc: 2026-05-02T08:03:53Z -->
 
 ---
 name: implement-banana-change
