@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-autonomous-spec-drain.yml -->
 <!-- source_commit: 9cb4661 -->
-<!-- synced_at_utc: 2026-05-02T21:19:52Z -->
+<!-- synced_at_utc: 2026-05-02T21:19:59Z -->
 
 name: Orchestrate Autonomous Spec Drain
 
