@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/speckit.clarify.prompt.md -->
 <!-- source_commit: ff34b7d -->
-<!-- synced_at_utc: 2026-05-02T20:09:01Z -->
+<!-- synced_at_utc: 2026-05-02T20:09:05Z -->
 
 ---
 name: speckit.clarify
