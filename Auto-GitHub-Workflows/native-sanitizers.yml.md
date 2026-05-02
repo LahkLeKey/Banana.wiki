@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/native-sanitizers.yml -->
-<!-- source_commit: 462195e -->
-<!-- synced_at_utc: 2026-05-02T05:17:48Z -->
+<!-- source_commit: 528a0be -->
+<!-- synced_at_utc: 2026-05-02T05:39:00Z -->
 
 name: native-sanitizers
 

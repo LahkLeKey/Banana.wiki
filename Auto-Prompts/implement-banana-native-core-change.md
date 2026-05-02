@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/implement-banana-native-core-change.prompt.md -->
-<!-- source_commit: 462195e -->
-<!-- synced_at_utc: 2026-05-02T05:17:48Z -->
+<!-- source_commit: 528a0be -->
+<!-- synced_at_utc: 2026-05-02T05:39:00Z -->
 
 ---
 name: implement-banana-native-core-change
@@ -62,5 +62,4 @@ Relevant assets:
 - Treat this prompt as a wiki-synced contract surface: when prompt behavior, scope, assets, or acceptance criteria changes, keep the corresponding wiki snapshot current in the same SDLC run.
 - Use `scripts/workflow-sync-wiki.sh` (or SDLC orchestration wrappers) so prompt updates and wiki docs are delivered together.
 - If a prompt change introduces new automation flow, branch policy, validation step, or contract dependency, update prompt-linked wiki content before closing the change.
-
 
