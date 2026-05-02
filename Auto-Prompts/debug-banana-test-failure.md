@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/debug-banana-test-failure.prompt.md -->
 <!-- source_commit: 528a0be -->
-<!-- synced_at_utc: 2026-05-02T05:39:11Z -->
+<!-- synced_at_utc: 2026-05-02T05:39:13Z -->
 
 ---
 name: debug-banana-test-failure

@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/load-testing.yml -->
 <!-- source_commit: 528a0be -->
-<!-- synced_at_utc: 2026-05-02T05:39:11Z -->
+<!-- synced_at_utc: 2026-05-02T05:39:13Z -->
 
 name: Load Testing (k6)
 on:
