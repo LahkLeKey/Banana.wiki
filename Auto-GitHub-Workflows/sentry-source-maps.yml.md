@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/sentry-source-maps.yml -->
-<!-- source_commit: f03a8d4 -->
-<!-- synced_at_utc: 2026-05-02T05:54:12Z -->
+<!-- source_commit: 8fd02bd -->
+<!-- synced_at_utc: 2026-05-02T07:29:35Z -->
 
 name: Sentry Source Maps
 on:
@@ -19,13 +19,17 @@ jobs:
       - name: Install and build React app
         run: cd src/typescript/react && bun install && bun run build
       - name: Upload source maps to Sentry
-        if: ${{ vars.SENTRY_ORG != '' && vars.SENTRY_PROJECT != '' && secrets.SENTRY_AUTH_TOKEN != '' }}
+        if: ${{ vars.SENTRY_ORG != '' && vars.SENTRY_PROJECT != '' }}
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ vars.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
         run: |
           cd src/typescript/react
+          if [[ -z "${SENTRY_AUTH_TOKEN:-}" ]]; then
+            echo "SENTRY_AUTH_TOKEN not set; skipping source map upload."
+            exit 0
+          fi
           VERSION="${GITHUB_SHA}"
           bunx @sentry/cli releases new "$VERSION"
           bunx @sentry/cli releases files "$VERSION" upload-sourcemaps dist --rewrite

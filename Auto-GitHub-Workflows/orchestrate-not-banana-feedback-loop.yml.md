@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-not-banana-feedback-loop.yml -->
-<!-- source_commit: f03a8d4 -->
-<!-- synced_at_utc: 2026-05-02T05:54:12Z -->
+<!-- source_commit: 8fd02bd -->
+<!-- synced_at_utc: 2026-05-02T07:29:35Z -->
 
 name: Orchestrate Not-Banana Feedback Loop
 
@@ -164,7 +164,7 @@ jobs:
       BANANA_COMMIT_MESSAGE: "${{ github.event.inputs.commit_message || 'chore(feedback): apply not-banana feedback into corpus' }}"
       BANANA_PR_TITLE: ${{ github.event.inputs.pr_title || '' }}
       BANANA_DRAFT_PR: ${{ github.event.inputs.draft_pr || 'true' }}
-      BANANA_PR_LABELS: ${{ github.event.inputs.labels || 'automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven,feedback-loop,agent:banana-classifier-agent' }}
+      BANANA_PR_LABELS: "${{ github.event.inputs.labels || 'automation,triaged-item,requires-human-approval,copilot-auto-approve,speckit-driven,feedback-loop,agent:banana-classifier-agent' }}"
       BANANA_PR_REVIEWERS: ${{ github.event.inputs.reviewers || '' }}
       BANANA_WIKI_DRY_RUN: ${{ github.event.inputs.wiki_dry_run || 'false' }}
       BANANA_WIKI_PUSH: ${{ github.event.inputs.wiki_push || 'true' }}

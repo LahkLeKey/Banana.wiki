@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/train-not-banana-model.yml -->
-<!-- source_commit: f03a8d4 -->
-<!-- synced_at_utc: 2026-05-02T05:54:12Z -->
+<!-- source_commit: 8fd02bd -->
+<!-- synced_at_utc: 2026-05-02T07:29:35Z -->
 
 name: Train Not-Banana Model
 
@@ -640,7 +640,7 @@ jobs:
           BANANA_REGISTRY_HISTORY_PATH: ${{ github.event.inputs.registry_history_path || 'data/not-banana/model-release-history' }}
           BANANA_REGISTRY_PR_BASE_BRANCH: ${{ github.event.inputs.registry_history_pr_base_branch || 'main' }}
           BANANA_REGISTRY_OPEN_DRAFT_PR: ${{ github.event.inputs.registry_history_open_draft_pr || 'true' }}
-          BANANA_REGISTRY_PR_LABELS: ${{ github.event.inputs.registry_history_pr_labels || 'automation,model-training,requires-human-approval,agent:banana-classifier-agent' }}
+          BANANA_REGISTRY_PR_LABELS: "${{ github.event.inputs.registry_history_pr_labels || 'automation,model-training,requires-human-approval,agent:banana-classifier-agent' }}"
           BANANA_REGISTRY_PR_REVIEWERS: ${{ github.event.inputs.registry_history_pr_reviewers || '' }}
           BANANA_RELEASE_ARTIFACTS_SOURCE: artifacts/not-banana-release-artifacts
         run: |

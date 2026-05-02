@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/native-abi-check.yml -->
-<!-- source_commit: f03a8d4 -->
-<!-- synced_at_utc: 2026-05-02T05:54:12Z -->
+<!-- source_commit: 8fd02bd -->
+<!-- synced_at_utc: 2026-05-02T07:29:35Z -->
 
 name: native-abi-check
 
@@ -30,18 +30,18 @@ jobs:
       - name: Install build deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends cmake gcc binutils
+          sudo apt-get install -y --no-install-recommends cmake gcc binutils ninja-build clang
 
       - name: Build native library
         run: |
           cmake --preset default -DCMAKE_BUILD_TYPE=Release
-          cmake --build build/native --target banana_native
+          cmake --build build/cmake-tools --target banana_native
 
       - name: ABI symbol diff
-        run: bash scripts/check-native-abi-symbols.sh
+        run: bash scripts/check-native-abi-symbols.sh build/cmake-tools/libbanana_native.so
 
       - name: Run ABI version test
         run: |
-          cmake --build build/native --target banana_test_abi_version
-          cd build/native && ctest -R banana_test_abi_version --output-on-failure
+          cmake --build build/cmake-tools --target banana_test_abi_version
+          cd build/cmake-tools && ctest -R banana_test_abi_version --output-on-failure
 
