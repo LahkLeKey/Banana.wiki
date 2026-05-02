@@ -77,5 +77,5 @@ Use these boundaries when asking an agent to make changes:
 - Wiki role: human-reference publication
 
 - Source commit: fcd50a2
-- Synced at (UTC): 2026-05-02T07:53:34Z
+- Synced at (UTC): 2026-05-02T07:53:41Z
 <!-- AUTO-SYNC-WIKI-NAV END -->
