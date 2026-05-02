@@ -4,8 +4,8 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 The wiki is a human-reference publication surface.
 
-- Source commit: a8fcfbf
-- Synced at (UTC): 2026-05-02T03:47:29Z
+- Source commit: 87630e9
+- Synced at (UTC): 2026-05-02T04:45:18Z
 
 ## Synced Pages
 
@@ -19,7 +19,9 @@ The wiki is a human-reference publication surface.
 - [Auto-GitHub-Workflows/ai-contract-guard.yml.md](Auto-GitHub-Workflows/ai-contract-guard.yml.md)
 - [Auto-GitHub-Workflows/compose-ci.yml.md](Auto-GitHub-Workflows/compose-ci.yml.md)
 - [Auto-GitHub-Workflows/copilot-review-triage.yml.md](Auto-GitHub-Workflows/copilot-review-triage.yml.md)
+- [Auto-GitHub-Workflows/migration-discipline.yml.md](Auto-GitHub-Workflows/migration-discipline.yml.md)
 - [Auto-GitHub-Workflows/native-abi-check.yml.md](Auto-GitHub-Workflows/native-abi-check.yml.md)
+- [Auto-GitHub-Workflows/native-sanitizers.yml.md](Auto-GitHub-Workflows/native-sanitizers.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md](Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-neuro-consolidation.yml.md](Auto-GitHub-Workflows/orchestrate-neuro-consolidation.yml.md)
