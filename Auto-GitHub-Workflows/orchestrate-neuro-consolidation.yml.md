@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-neuro-consolidation.yml -->
 <!-- source_commit: e4a9345 -->
-<!-- synced_at_utc: 2026-05-02T19:47:40Z -->
+<!-- synced_at_utc: 2026-05-02T19:47:42Z -->
 
 name: Orchestrate Neuro Consolidation
 
