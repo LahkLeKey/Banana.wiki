@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/pre-commit.yml -->
 <!-- source_commit: 237e7ea -->
-<!-- synced_at_utc: 2026-05-02T05:41:42Z -->
+<!-- synced_at_utc: 2026-05-02T05:41:44Z -->
 
 name: pre-commit
 
