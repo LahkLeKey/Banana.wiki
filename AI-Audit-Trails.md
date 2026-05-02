@@ -4,8 +4,8 @@ This section indexes pages generated or synced by automation for traceability an
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 Treat this wiki as a human-reference publication layer.
 
-- Source commit: 15cd498
-- Synced at (UTC): 2026-05-02T04:47:09Z
+- Source commit: 6531d63
+- Synced at (UTC): 2026-05-02T04:48:04Z
 
 ## Primary Audit Pages
 
@@ -40,6 +40,8 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md](Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md)
 - [Auto-GitHub-Workflows/sbom-and-signing.yml.md](Auto-GitHub-Workflows/sbom-and-signing.yml.md)
 - [Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md](Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md)
+- [Auto-GitHub-Workflows/spec-076-078-080-097.yml.md](Auto-GitHub-Workflows/spec-076-078-080-097.yml.md)
+- [Auto-GitHub-Workflows/train-joint-pipeline.yml.md](Auto-GitHub-Workflows/train-joint-pipeline.yml.md)
 - [Auto-GitHub-Workflows/train-not-banana-model.yml.md](Auto-GitHub-Workflows/train-not-banana-model.yml.md)
 - [Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md](Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md)
 - [Auto-GitHub-Workflows/wiki-lint.yml.md](Auto-GitHub-Workflows/wiki-lint.yml.md)

@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/skills/banana-build-and-run/entry-points.md -->
-<!-- source_commit: 15cd498 -->
-<!-- synced_at_utc: 2026-05-02T04:47:09Z -->
+<!-- source_commit: 6531d63 -->
+<!-- synced_at_utc: 2026-05-02T04:48:04Z -->
 
 # Build And Run Entry Points
 
