@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/mutation-testing.yml -->
-<!-- source_commit: 8fd02bd -->
-<!-- synced_at_utc: 2026-05-02T07:29:43Z -->
+<!-- source_commit: 7564087 -->
+<!-- synced_at_utc: 2026-05-02T07:33:57Z -->
 
 name: Mutation Testing
 on:
@@ -33,5 +33,5 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '8.x' }
       - name: Run unit tests with coverage as mutation proxy
-        run: dotnet test tests/unit/Banana.Api.Tests.Unit.csproj -p:CollectCoverage=true -p:CoverletOutputFormat=opencover --no-build || dotnet build tests/unit/Banana.Api.Tests.Unit.csproj && dotnet test tests/unit/Banana.Api.Tests.Unit.csproj -p:CollectCoverage=true -p:CoverletOutputFormat=opencover
+        run: dotnet build tests/unit/Banana.Api.Tests.Unit.csproj && dotnet test tests/unit/Banana.Api.Tests.Unit.csproj -p:CollectCoverage=true -p:CoverletOutputFormat=opencover
 
