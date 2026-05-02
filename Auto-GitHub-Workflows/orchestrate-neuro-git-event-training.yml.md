@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-neuro-git-event-training.yml -->
-<!-- source_commit: 9cb4661 -->
-<!-- synced_at_utc: 2026-05-02T21:02:28Z -->
+<!-- source_commit: da773c0 -->
+<!-- synced_at_utc: 2026-05-02T21:04:26Z -->
 
 name: Orchestrate Neuro Git-Event Training
 
