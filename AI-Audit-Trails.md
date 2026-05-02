@@ -4,8 +4,8 @@ This section indexes pages generated or synced by automation for traceability an
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 Treat this wiki as a human-reference publication layer.
 
-- Source commit: 7bbe510
-- Synced at (UTC): 2026-05-02T04:46:36Z
+- Source commit: 8564c29
+- Synced at (UTC): 2026-05-02T04:46:44Z
 
 ## Primary Audit Pages
 
@@ -36,6 +36,7 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Workflows/pre-commit.yml.md](Auto-GitHub-Workflows/pre-commit.yml.md)
 - [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md](Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md)
+- [Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md](Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md)
 - [Auto-GitHub-Workflows/train-not-banana-model.yml.md](Auto-GitHub-Workflows/train-not-banana-model.yml.md)
 - [Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md](Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md)
 - [Auto-GitHub-Workflows/wiki-lint.yml.md](Auto-GitHub-Workflows/wiki-lint.yml.md)
