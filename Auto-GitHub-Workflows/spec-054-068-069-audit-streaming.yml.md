@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/spec-054-068-069-audit-streaming.yml -->
 <!-- source_commit: 8fd02bd -->
-<!-- synced_at_utc: 2026-05-02T07:29:35Z -->
+<!-- synced_at_utc: 2026-05-02T07:29:43Z -->
 
 name: "spec-054-068-069: SSE streaming, rate-limiting & audit log"
 
