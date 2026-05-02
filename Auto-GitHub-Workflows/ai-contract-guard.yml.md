@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/ai-contract-guard.yml -->
-<!-- source_commit: 7284627 -->
-<!-- synced_at_utc: 2026-05-01T05:16:30Z -->
+<!-- source_commit: c2858c6 -->
+<!-- synced_at_utc: 2026-05-02T02:42:02Z -->
 
 name: AI Contract Guard
 
@@ -25,6 +25,10 @@ jobs:
       - name: Validate AI contracts and terminology guard
         run: |
           python .specify/scripts/validate-ai-contracts.py
+
+      - name: Validate workflow orchestrator dependencies
+        run: |
+          bash scripts/validate-workflow-dependencies.sh
 
       - name: Smoke test spec-driven agent attribution
         run: |

@@ -4,8 +4,8 @@ This section indexes pages generated or synced by automation for traceability an
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 Treat this wiki as a human-reference publication layer.
 
-- Source commit: 7284627
-- Synced at (UTC): 2026-05-01T05:16:30Z
+- Source commit: c2858c6
+- Synced at (UTC): 2026-05-02T02:42:02Z
 
 ## Primary Audit Pages
 
@@ -25,6 +25,8 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Workflows/copilot-review-triage.yml.md](Auto-GitHub-Workflows/copilot-review-triage.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md](Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md)
+- [Auto-GitHub-Workflows/orchestrate-neuro-consolidation.yml.md](Auto-GitHub-Workflows/orchestrate-neuro-consolidation.yml.md)
+- [Auto-GitHub-Workflows/orchestrate-neuro-git-event-training.yml.md](Auto-GitHub-Workflows/orchestrate-neuro-git-event-training.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md](Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md](Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md](Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md)

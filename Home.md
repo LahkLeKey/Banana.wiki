@@ -76,6 +76,6 @@ Use these boundaries when asking an agent to make changes:
 - Canonical AI wiki source: .specify/wiki/human-reference
 - Wiki role: human-reference publication
 
-- Source commit: 7284627
-- Synced at (UTC): 2026-05-01T05:16:30Z
+- Source commit: c2858c6
+- Synced at (UTC): 2026-05-02T02:42:02Z
 <!-- AUTO-SYNC-WIKI-NAV END -->
