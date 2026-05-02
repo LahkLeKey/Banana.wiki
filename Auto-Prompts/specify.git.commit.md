@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/specify.git.commit.prompt.md -->
 <!-- source_commit: 6531d63 -->
-<!-- synced_at_utc: 2026-05-02T04:48:24Z -->
+<!-- synced_at_utc: 2026-05-02T04:48:30Z -->
 
 ---
 agent: specify.git.commit
