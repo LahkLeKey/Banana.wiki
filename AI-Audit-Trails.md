@@ -4,8 +4,8 @@ This section indexes pages generated or synced by automation for traceability an
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 Treat this wiki as a human-reference publication layer.
 
-- Source commit: 8564c29
-- Synced at (UTC): 2026-05-02T04:46:57Z
+- Source commit: 15cd498
+- Synced at (UTC): 2026-05-02T04:47:09Z
 
 ## Primary Audit Pages
 
@@ -22,9 +22,11 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Instructions/testing.instructions.md](Auto-GitHub-Instructions/testing.instructions.md)
 - [Auto-GitHub-Workflows/ai-contract-guard.yml.md](Auto-GitHub-Workflows/ai-contract-guard.yml.md)
 - [Auto-GitHub-Workflows/compose-ci.yml.md](Auto-GitHub-Workflows/compose-ci.yml.md)
+- [Auto-GitHub-Workflows/container-multi-arch.yml.md](Auto-GitHub-Workflows/container-multi-arch.yml.md)
 - [Auto-GitHub-Workflows/copilot-review-triage.yml.md](Auto-GitHub-Workflows/copilot-review-triage.yml.md)
 - [Auto-GitHub-Workflows/migration-discipline.yml.md](Auto-GitHub-Workflows/migration-discipline.yml.md)
 - [Auto-GitHub-Workflows/native-abi-check.yml.md](Auto-GitHub-Workflows/native-abi-check.yml.md)
+- [Auto-GitHub-Workflows/native-cross-platform.yml.md](Auto-GitHub-Workflows/native-cross-platform.yml.md)
 - [Auto-GitHub-Workflows/native-sanitizers.yml.md](Auto-GitHub-Workflows/native-sanitizers.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md](Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md)
@@ -36,6 +38,7 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Workflows/pre-commit.yml.md](Auto-GitHub-Workflows/pre-commit.yml.md)
 - [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md](Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md)
+- [Auto-GitHub-Workflows/sbom-and-signing.yml.md](Auto-GitHub-Workflows/sbom-and-signing.yml.md)
 - [Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md](Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md)
 - [Auto-GitHub-Workflows/train-not-banana-model.yml.md](Auto-GitHub-Workflows/train-not-banana-model.yml.md)
 - [Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md](Auto-GitHub-Workflows/validate-spec-tasks-parity.yml.md)
