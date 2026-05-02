@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-triage-idea-cloud.yml -->
-<!-- source_commit: 13c5b01 -->
-<!-- synced_at_utc: 2026-05-02T17:25:13Z -->
+<!-- source_commit: a70adf7 -->
+<!-- synced_at_utc: 2026-05-02T17:52:44Z -->
 
 name: Orchestrate Triage Idea Cloud
 
@@ -161,7 +161,7 @@ jobs:
       BANANA_TRIAGE_IDEA: ${{ github.event.inputs.idea || '' }}
       BANANA_TRIAGE_ISSUE_NUMBER: ${{ github.event_name == 'issues' && github.event.issue.number || github.event.inputs.issue_number || '' }}
       BANANA_TRIAGE_ISSUE_LABELS: ${{ github.event_name == 'issues' && join(github.event.issue.labels.*.name, ',') || github.event.inputs.issue_labels || 'triage-idea,copilot-suggestion,ai-generated,automation,speckit-driven' }}
-      BANANA_TRIAGE_PR_LABELS: ${{ github.event.inputs.pr_labels || 'automation,triaged-item,copilot-auto-approve,copilot-autonomous-cycle,speckit-driven,agent:workflow-agent' }}
+      BANANA_TRIAGE_PR_LABELS: "${{ github.event.inputs.pr_labels || 'automation,triaged-item,copilot-auto-approve,copilot-autonomous-cycle,speckit-driven,agent:workflow-agent' }}"
       BANANA_BASE_BRANCH: ${{ github.event.inputs.base_branch || 'main' }}
       BANANA_BRANCH_PREFIX: ${{ github.event.inputs.branch_prefix || 'triage' }}
       BANANA_DRAFT_PR: ${{ github.event.inputs.draft_pr || 'false' }}

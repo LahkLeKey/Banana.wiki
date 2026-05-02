@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-neuro-consolidation.yml -->
-<!-- source_commit: 13c5b01 -->
-<!-- synced_at_utc: 2026-05-02T17:25:13Z -->
+<!-- source_commit: a70adf7 -->
+<!-- synced_at_utc: 2026-05-02T17:52:44Z -->
 
 name: Orchestrate Neuro Consolidation
 
@@ -110,7 +110,7 @@ jobs:
         env:
           BANANA_NEURO_MODEL: ${{ matrix.model }}
           BANANA_NEURO_TRIGGER: consolidation-${{ steps.phase.outputs.phase }}
-          BANANA_PR_LABELS: automation,model-training,speckit-driven,agent:banana-classifier-agent
+          BANANA_PR_LABELS: "automation,model-training,speckit-driven,agent:banana-classifier-agent"
         run: |
           bash scripts/neuro/open-evidence-pr.sh
 

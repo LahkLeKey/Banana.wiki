@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/web-vitals-budget.yml -->
-<!-- source_commit: 13c5b01 -->
-<!-- synced_at_utc: 2026-05-02T17:25:13Z -->
+<!-- source_commit: a70adf7 -->
+<!-- synced_at_utc: 2026-05-02T17:52:44Z -->
 
 name: Web Vitals Budget
 on:

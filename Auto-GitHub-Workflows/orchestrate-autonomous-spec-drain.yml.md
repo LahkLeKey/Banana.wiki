@@ -1,12 +1,14 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-autonomous-spec-drain.yml -->
-<!-- source_commit: 13c5b01 -->
-<!-- synced_at_utc: 2026-05-02T17:25:13Z -->
+<!-- source_commit: a70adf7 -->
+<!-- synced_at_utc: 2026-05-02T17:52:44Z -->
 
 name: Orchestrate Autonomous Spec Drain
 
 permissions:
+  actions: read
   contents: write
+  issues: write
   pull-requests: write
 
 on:
@@ -40,6 +42,26 @@ on:
         description: Maximum number of CI follow-up specs to scaffold per run
         required: false
         default: "3"
+      open_ci_issues:
+        description: Open/link GitHub issues for failed CI runs during autonomous follow-up
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      ci_issue_labels:
+        description: Labels for autonomous CI follow-up issues (comma-separated)
+        required: false
+        default: "automation,ci,triage,agent:workflow-agent"
+      ci_issue_title_prefix:
+        description: Prefix used for autonomous CI follow-up issue titles
+        required: false
+        default: "CI Auto-Debug"
+      ci_log_excerpt_lines:
+        description: Number of trailing failed-log lines to include in issue body
+        required: false
+        default: "120"
       enable_auto_merge:
         description: Enable auto-merge for generated PRs
         required: false
@@ -65,22 +87,6 @@ on:
         options:
           - "true"
           - "false"
-      max_failures:
-        description: Max unique failed specs before drain stops (failure budget)
-        required: false
-        default: "5"
-      max_retries:
-        description: Max retries per spec before permanently failing it
-        required: false
-        default: "2"
-      dry_run:
-        description: Simulate drain loop without creating branches or PRs
-        required: false
-        default: "false"
-        type: choice
-        options:
-          - "true"
-          - "false"
 
 jobs:
   spec-drain:
@@ -95,13 +101,14 @@ jobs:
       BANANA_SDLC_AUTO_DEBUG_CI: ${{ github.event.inputs.auto_debug_ci || 'true' }}
       BANANA_SDLC_AUTO_SCAFFOLD_SPECS: ${{ github.event.inputs.auto_debug_ci || 'true' }}
       BANANA_SDLC_CI_IDEA_BUDGET: ${{ github.event.inputs.ci_idea_budget || '3' }}
+      BANANA_SDLC_CI_OPEN_ISSUES: ${{ github.event.inputs.open_ci_issues || 'true' }}
+      BANANA_SDLC_CI_ISSUE_LABELS: "${{ github.event.inputs.ci_issue_labels || 'automation,ci,triage,agent:workflow-agent' }}"
+      BANANA_SDLC_CI_ISSUE_TITLE_PREFIX: ${{ github.event.inputs.ci_issue_title_prefix || 'CI Auto-Debug' }}
+      BANANA_SDLC_CI_LOG_EXCERPT_LINES: ${{ github.event.inputs.ci_log_excerpt_lines || '120' }}
       BANANA_ENABLE_AUTO_MERGE: ${{ github.event.inputs.enable_auto_merge || 'true' }}
       BANANA_AUTO_MERGE_METHOD: ${{ github.event.inputs.auto_merge_method || 'squash' }}
       BANANA_SDLC_VALIDATE_AI_CONTRACTS: ${{ github.event.inputs.validate_ai_contracts || 'true' }}
       BANANA_SDLC_ENABLE_WIKI_SYNC: 'false'
-      BANANA_DRAIN_MAX_FAILURES: ${{ github.event.inputs.max_failures || '5' }}
-      BANANA_DRAIN_MAX_RETRIES: ${{ github.event.inputs.max_retries || '2' }}
-      BANANA_DRAIN_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -117,38 +124,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: spec-drain-summary-${{ github.run_id }}-${{ github.run_attempt }}
-          path: artifacts/sdlc-orchestration/
-          if-no-files-found: warn
-
-  dry-run-smoke:
-    name: Spec-drain dry-run smoke test
-    runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      BANANA_SDLC_MODE: spec-drain
-      BANANA_AUTONOMY_STOP: "false"
-      BANANA_DRAIN_DRY_RUN: "true"
-      BANANA_DRAIN_MAX_FAILURES: "99"
-      BANANA_DRAIN_MAX_RETRIES: "1"
-      BANANA_SDLC_AUTO_DEBUG_CI: "false"
-      BANANA_SDLC_AUTO_SCAFFOLD_SPECS: "false"
-      BANANA_SDLC_VALIDATE_AI_CONTRACTS: "false"
-      BANANA_SDLC_ENABLE_WIKI_SYNC: "false"
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Run spec-drain dry-run smoke test
-        run: |
-          bash scripts/workflow-orchestrate-sdlc.sh
-
-      - name: Upload smoke artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: spec-drain-smoke-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/sdlc-orchestration/
           if-no-files-found: warn
 

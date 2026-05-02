@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/sbom-and-signing.yml -->
-<!-- source_commit: 13c5b01 -->
-<!-- synced_at_utc: 2026-05-02T17:25:13Z -->
+<!-- source_commit: a70adf7 -->
+<!-- synced_at_utc: 2026-05-02T17:52:44Z -->
 
 name: SBOM Generation & Image Signing
 on:
@@ -51,6 +51,13 @@ jobs:
       - name: Install cosign
         uses: sigstore/cosign-installer@v3
 
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build and push image (banana-api)
         uses: docker/build-push-action@v6
         id: build
@@ -58,7 +65,7 @@ jobs:
           context: .
           file: docker/api.Dockerfile
           platforms: linux/amd64,linux/arm64
-          push: false
+          push: true
           tags: ghcr.io/lahklekey/banana/banana-api:${{ github.sha }}
 
       - name: Sign image (keyless OIDC)

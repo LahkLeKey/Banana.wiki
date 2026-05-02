@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/ai-contract-guard.yml -->
-<!-- source_commit: 13c5b01 -->
-<!-- synced_at_utc: 2026-05-02T17:25:13Z -->
+<!-- source_commit: a70adf7 -->
+<!-- synced_at_utc: 2026-05-02T17:52:44Z -->
 
 name: AI Contract Guard
 
@@ -33,3 +33,4 @@ jobs:
       - name: Smoke test spec-driven agent attribution
         run: |
           bash scripts/smoke-test-spec-driven-agents.sh
+
