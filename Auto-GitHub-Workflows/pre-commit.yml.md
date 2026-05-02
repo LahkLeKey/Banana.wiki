@@ -1,0 +1,45 @@
+<!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
+<!-- source: .github/workflows/pre-commit.yml -->
+<!-- source_commit: a8fcfbf -->
+<!-- synced_at_utc: 2026-05-02T03:47:23Z -->
+
+name: pre-commit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pre-commit:
+    name: pre-commit hooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.x"
+
+      - name: Install clang-format
+        run: sudo apt-get install -y clang-format-19
+
+      - name: Run pre-commit
+        uses: pre-commit/action@v3.0.1
+        env:
+          SKIP: dotnet-format
+

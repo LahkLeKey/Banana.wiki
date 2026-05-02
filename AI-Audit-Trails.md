@@ -4,8 +4,8 @@ This section indexes pages generated or synced by automation for traceability an
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 Treat this wiki as a human-reference publication layer.
 
-- Source commit: 0e5ebff
-- Synced at (UTC): 2026-05-02T03:37:15Z
+- Source commit: a8fcfbf
+- Synced at (UTC): 2026-05-02T03:47:23Z
 
 ## Primary Audit Pages
 
@@ -23,6 +23,7 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Workflows/ai-contract-guard.yml.md](Auto-GitHub-Workflows/ai-contract-guard.yml.md)
 - [Auto-GitHub-Workflows/compose-ci.yml.md](Auto-GitHub-Workflows/compose-ci.yml.md)
 - [Auto-GitHub-Workflows/copilot-review-triage.yml.md](Auto-GitHub-Workflows/copilot-review-triage.yml.md)
+- [Auto-GitHub-Workflows/native-abi-check.yml.md](Auto-GitHub-Workflows/native-abi-check.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md](Auto-GitHub-Workflows/orchestrate-autonomous-self-training-cycle.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md](Auto-GitHub-Workflows/orchestrate-banana-sdlc.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-neuro-consolidation.yml.md](Auto-GitHub-Workflows/orchestrate-neuro-consolidation.yml.md)
@@ -30,6 +31,7 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md](Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md](Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md](Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md)
+- [Auto-GitHub-Workflows/pre-commit.yml.md](Auto-GitHub-Workflows/pre-commit.yml.md)
 - [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md](Auto-GitHub-Workflows/runtime-compatibility-exceptions.yml.md)
 - [Auto-GitHub-Workflows/train-not-banana-model.yml.md](Auto-GitHub-Workflows/train-not-banana-model.yml.md)
