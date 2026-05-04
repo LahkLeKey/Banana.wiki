@@ -5,7 +5,7 @@ Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference 
 The wiki is a human-reference publication surface.
 
 - Source commit: 1336fc1
-- Synced at (UTC): 2026-05-04T23:25:15Z
+- Synced at (UTC): 2026-05-04T23:25:21Z
 
 ## Synced Pages
 
