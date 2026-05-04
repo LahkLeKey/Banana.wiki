@@ -111,6 +111,6 @@ Deployments, CI runbooks, compose profiles, WSL2 runtime channels, and triage gu
 - Canonical AI wiki source: .specify/wiki/human-reference
 - Wiki role: human-reference publication
 
-- Source commit: 1336fc1
-- Synced at (UTC): 2026-05-04T23:25:21Z
+- Source commit: a1f8518
+- Synced at (UTC): 2026-05-04T23:27:22Z
 <!-- AUTO-SYNC-WIKI-NAV END -->

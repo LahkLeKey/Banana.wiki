@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/container-multi-arch.yml -->
-<!-- source_commit: 1336fc1 -->
-<!-- synced_at_utc: 2026-05-04T23:25:21Z -->
+<!-- source_commit: a1f8518 -->
+<!-- synced_at_utc: 2026-05-04T23:27:22Z -->
 
 name: Multi-Arch Container Build
 on:

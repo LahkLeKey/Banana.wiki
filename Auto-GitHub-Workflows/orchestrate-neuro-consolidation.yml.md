@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-neuro-consolidation.yml -->
-<!-- source_commit: 1336fc1 -->
-<!-- synced_at_utc: 2026-05-04T23:25:21Z -->
+<!-- source_commit: a1f8518 -->
+<!-- synced_at_utc: 2026-05-04T23:27:22Z -->
 
 name: Orchestrate Neuro Consolidation
 
@@ -53,11 +53,6 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - name: Debug wiki dir
-        run: |
-          echo "=== .wiki exists: $(test -d .wiki && echo YES || echo NO) ==="
-          ls .wiki/ 2>/dev/null | head -20 || echo "(empty or missing)"
-          ls .wiki/operations/ 2>/dev/null || echo "(no .wiki/operations)"
       - name: AI-contract pre-flight
         run: |
           bash scripts/validate-workflow-dependencies.sh

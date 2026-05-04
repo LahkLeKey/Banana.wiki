@@ -4,8 +4,8 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 The wiki is a human-reference publication surface.
 
-- Source commit: 1336fc1
-- Synced at (UTC): 2026-05-04T23:25:21Z
+- Source commit: a1f8518
+- Synced at (UTC): 2026-05-04T23:27:22Z
 
 ## Synced Pages
 
@@ -96,39 +96,4 @@ The wiki is a human-reference publication surface.
 - [Auto-Prompts/triage.md](Auto-Prompts/triage.md)
 - [Auto-Prompts/validate-banana-change.md](Auto-Prompts/validate-banana-change.md)
 - [Auto-README.md](Auto-README.md)
-- [Disaster-Recovery-Runbook.md](Disaster-Recovery-Runbook.md)
-- [Home.md](Home.md)
-- [architecture-index.md](architecture-index.md)
-- [architecture/README.md](architecture/README.md)
-- [architecture/database-pipeline-stage.md](architecture/database-pipeline-stage.md)
-- [architecture/domain-model.md](architecture/domain-model.md)
-- [architecture/native-wrapper-abi.md](architecture/native-wrapper-abi.md)
-- [architecture/overview.md](architecture/overview.md)
-- [data-index.md](data-index.md)
-- [data/README.md](data/README.md)
-- [data/coverage-exceptions.md](data/coverage-exceptions.md)
-- [data/migration-discipline.md](data/migration-discipline.md)
-- [getting-started-index.md](getting-started-index.md)
-- [getting-started/README.md](getting-started/README.md)
-- [getting-started/build-run-test-commands.md](getting-started/build-run-test-commands.md)
-- [getting-started/first-day-checklist.md](getting-started/first-day-checklist.md)
-- [getting-started/how-a-request-works.md](getting-started/how-a-request-works.md)
-- [getting-started/repository-layout.md](getting-started/repository-layout.md)
-- [governance-index.md](governance-index.md)
-- [governance/README.md](governance/README.md)
-- [governance/api-parity-governance.md](governance/api-parity-governance.md)
-- [governance/autonomous-self-training.md](governance/autonomous-self-training.md)
-- [operations-index.md](operations-index.md)
-- [operations/README.md](operations/README.md)
-- [operations/ci-compose-notes.md](operations/ci-compose-notes.md)
-- [operations/ci-compose-stabilization.md](operations/ci-compose-stabilization.md)
-- [operations/ci-runtime-compatibility.md](operations/ci-runtime-compatibility.md)
-- [operations/deployment.md](operations/deployment.md)
-- [operations/spec-drain-operations.md](operations/spec-drain-operations.md)
-- [operations/wsl2-runtime-channels.md](operations/wsl2-runtime-channels.md)
-- [security-index.md](security-index.md)
-- [security/README.md](security/README.md)
-- [security/csp-and-headers.md](security/csp-and-headers.md)
-- [security/pentest-readiness.md](security/pentest-readiness.md)
-- [security/threat-model.md](security/threat-model.md)
 
