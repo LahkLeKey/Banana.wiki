@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/synthetic-monitoring.yml -->
-<!-- source_commit: 23a13ce -->
-<!-- synced_at_utc: 2026-05-04T23:27:29Z -->
+<!-- source_commit: 26780fe -->
+<!-- synced_at_utc: 2026-05-04T23:27:33Z -->
 
 name: Synthetic Monitoring
 on:
@@ -15,20 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - name: Install synthetic monitoring dependencies
-        run: |
-          cd tests/synthetic
-          bun add --dev @playwright/test@latest
       - name: Install Playwright browsers
-        run: |
-          cd tests/synthetic
-          bunx playwright install --with-deps
+        run: bunx playwright@latest install --with-deps
       - name: Run nightly synthetic checks against staging
         env:
           SYNTHETIC_BASE_URL: ${{ vars.SYNTHETIC_BASE_URL || 'https://staging.banana.example.com' }}
           API_BASE_URL: ${{ vars.API_BASE_URL || 'https://staging-api.banana.example.com' }}
           TS_API_BASE_URL: ${{ vars.TS_API_BASE_URL || 'https://staging-ts-api.banana.example.com' }}
-        run: |
-          cd tests/synthetic
-          bunx playwright test specs/health.spec.ts --config=playwright.config.ts
+        run: bunx playwright@latest test tests/synthetic/specs/health.spec.ts --config=tests/synthetic/playwright.config.ts
 
