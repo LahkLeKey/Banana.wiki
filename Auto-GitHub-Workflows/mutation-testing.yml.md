@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/mutation-testing.yml -->
-<!-- source_commit: 3676e0f -->
-<!-- synced_at_utc: 2026-05-02T22:13:21Z -->
+<!-- source_commit: f1ebcb6 -->
+<!-- synced_at_utc: 2026-05-04T23:09:01Z -->
 
 name: Mutation Testing
 on:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: cd src/typescript/api && bun install
-      - run: cd src/typescript/api && bunx stryker run --reporters json,progress --coverageAnalysis perTest
+      - run: cd src/typescript/api && bunx stryker run --reporters json,progress
       - uses: actions/upload-artifact@v4
         if: always()
         with:

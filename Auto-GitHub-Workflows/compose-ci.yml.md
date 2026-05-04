@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/compose-ci.yml -->
-<!-- source_commit: 3676e0f -->
-<!-- synced_at_utc: 2026-05-02T22:13:21Z -->
+<!-- source_commit: f1ebcb6 -->
+<!-- synced_at_utc: 2026-05-04T23:09:01Z -->
 
 name: Compose CI
 
@@ -1638,10 +1638,10 @@ jobs:
         if: steps.detect_e2e.outputs.exists != 'true'
         run: |
           mkdir -p .artifacts/e2e/test-results
-          cat > .artifacts/e2e/test-results/e2e-smoke.skipped.txt <<'EOF'
-          E2E test project not found at tests/e2e/Banana.E2eTests.csproj.
-          Smoke runtime bootstrap and payload capture still executed.
-          EOF
+          printf '%s\n%s\n' \
+            'E2E test project not found at tests/e2e/Banana.E2eTests.csproj.' \
+            'Smoke runtime bootstrap and payload capture still executed.' \
+            > .artifacts/e2e/test-results/e2e-smoke.skipped.txt
 
       - name: Capture smoke API payloads
         if: always()

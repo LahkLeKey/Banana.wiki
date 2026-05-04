@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/copilot-instructions.md -->
-<!-- source_commit: 3676e0f -->
-<!-- synced_at_utc: 2026-05-02T22:13:21Z -->
+<!-- source_commit: f1ebcb6 -->
+<!-- synced_at_utc: 2026-05-04T23:09:01Z -->
 
 # Banana Copilot Instructions
 
@@ -48,6 +48,6 @@
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan
-at `.specify/specs/048-frontend-shadcn-baseline-migration/plan.md`
+at `.specify/specs/171-ds-model-ops-complexity-scale-up/plan.md`
 <!-- SPECKIT END -->
 
