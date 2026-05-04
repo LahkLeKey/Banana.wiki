@@ -1,67 +1,102 @@
-# Banana Wiki Home
+<!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
+<!-- source: .specify/wiki/human-reference/Home.md -->
+<!-- source_commit: 9060d95 -->
+<!-- synced_at_utc: 2026-05-04T23:19:49Z -->
 
-This wiki is the fastest way to get productive in Banana without breaking runtime contracts.
+# Banana Wiki
 
-## 10-Minute Spec Kit Path
+> This wiki is the fastest way to get productive in Banana without breaking runtime contracts.
 
-1. Run [First-Day-Checklist.md](First-Day-Checklist.md).
-2. Launch VS Code profile `Demo Channel` and verify `/health` and `/banana`.
-3. Read [How-A-Request-Works.md](How-A-Request-Works.md) once, end to end.
-4. Keep [Build-Run-Test-Commands.md](Build-Run-Test-Commands.md) open while coding.
+## Live Right Now
 
-If you only read one architecture line, read this one:
+| Surface | URL |
+|---------|-----|
+| Web workspace | **[banana.engineer](https://banana.engineer)** |
+| REST API | **[banana-api.fly.dev](https://banana-api.fly.dev)** |
 
-- `controller -> service -> pipeline -> native interop`
+The React SPA (banana.engineer) is a Confluence-style workspace with pages: Workspace, Knowledge, Functions, BananaAI, Review Spikes, Classify, and Operator.
+**BananaAI** routes queries through the live ensemble classification models.
 
-## What Banana Actually Ships
+## About This Space
 
-- API routes:
-	- `GET /health`
-	- `GET /banana`
-	- `POST /batches/create`
-	- `GET /batches/{id}/status`
-	- `POST /ripeness/predict`
-- Native-first domain model in C with a stable wrapper ABI.
-- Two DB projection paths: `NativeDal` and `ManagedNpgsql`.
-- One-click desktop and mobile runtime channels for WSL2/WSLg.
+Banana is a multi-language monorepo with a native C core, ASP.NET API, Fastify API, and React/Electron/Mobile frontends.
+Canonical execution path: controller -> service -> pipeline -> native interop.
 
-## Where To Read Next (By Intent)
+---
 
-- New to repo: [First-Day-Checklist.md](First-Day-Checklist.md)
-- Understand request execution: [How-A-Request-Works.md](How-A-Request-Works.md)
-- Understand DB pipeline stage: [How-The-Database-Step-Works.md](How-The-Database-Step-Works.md)
-- Visual architecture context: [Architecture-Diagrams.md](Architecture-Diagrams.md)
-- Find code quickly: [Repository-Layout.md](Repository-Layout.md)
-- Run the right command first: [Build-Run-Test-Commands.md](Build-Run-Test-Commands.md)
-- Mobile runtime contracts: [WSL2-Mobile-Runtime-Channels.md](WSL2-Mobile-Runtime-Channels.md)
-- CI and compose troubleshooting: [CI-Compose-Notes.md](CI-Compose-Notes.md)
-- Why wrapper exists: [Why-We-Use-A-Wrapper.md](Why-We-Use-A-Wrapper.md)
-- AI guidance map: [AI-Customization-Map.md](AI-Customization-Map.md)
+## Sections
+
+### [Getting Started](getting-started/README.md)
+Everything you need on day one: setup checklist, request walkthrough, commands, and repo map.
+- [First Day Checklist](getting-started/first-day-checklist.md)
+- [How A Request Works](getting-started/how-a-request-works.md)
+- [Build, Run, and Test Commands](getting-started/build-run-test-commands.md)
+- [Repository Layout](getting-started/repository-layout.md)
+
+### [Architecture](architecture/README.md)
+System diagrams, native wrapper design, database pipeline, and domain model.
+- [Overview](architecture/overview.md)
+- [Native Wrapper ABI](architecture/native-wrapper-abi.md)
+- [Database Pipeline Stage](architecture/database-pipeline-stage.md)
+- [Domain Model](architecture/domain-model.md)
+
+### [Operations](operations/README.md)
+Deployments, CI runbooks, compose profiles, WSL2 runtime channels, and triage guides.
+- [Deployment Runbook](operations/deployment.md)
+- [CI and Compose Notes](operations/ci-compose-notes.md)
+- [WSL2 Runtime Channels](operations/wsl2-runtime-channels.md)
+- [CI Runtime Compatibility](operations/ci-runtime-compatibility.md)
+- [Compose CI Stabilization](operations/ci-compose-stabilization.md)
+
+### [Security](security/README.md)
+- [Threat Model](security/threat-model.md)
+- [CSP and Security Headers](security/csp-and-headers.md)
+
+### [Data](data/README.md)
+- [Migration Discipline](data/migration-discipline.md)
+- [Coverage Exceptions](data/coverage-exceptions.md)
+
+### [Governance](governance/README.md)
+- [API Parity Governance](governance/api-parity-governance.md)
+- [Autonomous Self-Training](governance/autonomous-self-training.md)
+
+---
+
+## Quick Reference
+
+| I want to... | Go to... |
+|-------------|----------|
+| Open the live workspace | [banana.engineer](https://banana.engineer) |
+| Hit the live API | [banana-api.fly.dev](https://banana-api.fly.dev) |
+| Get set up on day one | [First Day Checklist](getting-started/first-day-checklist.md) |
+| Understand request execution | [How A Request Works](getting-started/how-a-request-works.md) |
+| Find a command | [Build, Run, and Test Commands](getting-started/build-run-test-commands.md) |
+| Deploy React or API | [Deployment Runbook](operations/deployment.md) |
+| Debug a CI failure | [CI and Compose Notes](operations/ci-compose-notes.md) |
+| Understand the native boundary | [Native Wrapper ABI](architecture/native-wrapper-abi.md) |
+| Check security posture | [Threat Model](security/threat-model.md) |
+| Launch mobile/desktop channel | [WSL2 Runtime Channels](operations/wsl2-runtime-channels.md) |
+
+---
+
+## Runtime Contracts
+
+- VITE_BANANA_API_BASE_URL  -- React frontend API base URL (Vercel project settings)
+- BANANA_NATIVE_PATH        -- native library path for API and integration tests
+- BANANA_PG_CONNECTION      -- PostgreSQL connection string
+- BANANA_JWT_SECRET         -- JWT signing secret (>=32 bytes)
+
+---
 
 ## Prompt-Friendly Project Map
 
-Use these boundaries when asking an agent to make changes:
+- native core: src/native/
+- ASP.NET API: src/c-sharp/asp.net/
+- TypeScript (React/Electron/Mobile/Fastify): src/typescript/
+- runtime delivery: docker/, scripts/, .github/workflows/
+- live frontend: Vercel -> banana.engineer
+- live API: Fly.io -> banana-api.fly.dev
 
-- native core domain: `src/native/core/domain`
-- native DAL: `src/native/core/dal`
-- wrapper ABI + adapters: `src/native/wrapper`
-- ASP.NET API pipeline: `src/c-sharp/asp.net`
-- frontend/electron/mobile: `src/typescript`
-- runtime and delivery automation: `docker`, `scripts`, `.github/workflows`
-
-## Contracts You Should Not Drift
-
-- Native path for managed integration: `BANANA_NATIVE_PATH`
-- PostgreSQL-backed native/integration flows: `BANANA_PG_CONNECTION`
-- Frontend API base URL: `VITE_BANANA_API_BASE_URL`
-- WSL2 mobile/desktop launch contracts documented in [WSL2-Mobile-Runtime-Channels.md](WSL2-Mobile-Runtime-Channels.md)
-
-## Quick Word Guide
-
-- core domain: native behavior grouped by cultivation, processing, supply chain, logistics, retail, and related contexts
-- core DAL: native persistence and projection code in `src/native/core/dal`
-- wrapper: ABI boundary in `src/native/wrapper` used by managed callers
-- pipeline: ordered ASP.NET request steps used by the banana calculation route
 
 <!-- AUTO-SYNC-WIKI-NAV START -->
 ## Wiki Navigation
@@ -76,6 +111,6 @@ Use these boundaries when asking an agent to make changes:
 - Canonical AI wiki source: .specify/wiki/human-reference
 - Wiki role: human-reference publication
 
-- Source commit: f1ebcb6
-- Synced at (UTC): 2026-05-04T23:09:01Z
+- Source commit: 9060d95
+- Synced at (UTC): 2026-05-04T23:19:49Z
 <!-- AUTO-SYNC-WIKI-NAV END -->
