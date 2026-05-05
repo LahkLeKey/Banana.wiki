@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/screenshot-ci.yml -->
 <!-- source_commit: 4f77a8a -->
-<!-- synced_at_utc: 2026-05-05T02:24:58Z -->
+<!-- synced_at_utc: 2026-05-05T02:25:02Z -->
 
 name: Screenshot Suite
 
