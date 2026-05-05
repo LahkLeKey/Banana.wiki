@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/operations/ci-compose-stabilization.md -->
 <!-- source_commit: d3b91a0 -->
-<!-- synced_at_utc: 2026-05-05T00:08:56Z -->
+<!-- synced_at_utc: 2026-05-05T00:09:00Z -->
 
 <!-- breadcrumb: Operations > Compose CI Stabilization -->
 
