@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/getting-started/build-run-test-commands.md -->
 <!-- source_commit: f4c10e0 -->
-<!-- synced_at_utc: 2026-05-05T12:33:54Z -->
+<!-- synced_at_utc: 2026-05-05T12:33:58Z -->
 
 <!-- breadcrumb: Getting Started > Build, Run, and Test Commands -->
 
