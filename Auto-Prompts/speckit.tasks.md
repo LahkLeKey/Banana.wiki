@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/speckit.tasks.prompt.md -->
-<!-- source_commit: 099258a -->
-<!-- synced_at_utc: 2026-05-05T11:53:13Z -->
+<!-- source_commit: 7be200a -->
+<!-- synced_at_utc: 2026-05-05T12:25:15Z -->
 
 ---
 name: speckit.tasks
