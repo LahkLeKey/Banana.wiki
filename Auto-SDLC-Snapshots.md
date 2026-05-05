@@ -4,8 +4,8 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 The wiki is a human-reference publication surface.
 
-- Source commit: 4f36edd
-- Synced at (UTC): 2026-05-05T11:46:19Z
+- Source commit: 099258a
+- Synced at (UTC): 2026-05-05T11:53:13Z
 
 ## Synced Pages
 
@@ -41,7 +41,6 @@ The wiki is a human-reference publication surface.
 - [Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md](Auto-GitHub-Workflows/orchestrate-not-banana-feedback-loop.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md](Auto-GitHub-Workflows/orchestrate-triage-idea-cloud.yml.md)
 - [Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md](Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md)
-- [Auto-GitHub-Workflows/playwright-reinforcement.yml.md](Auto-GitHub-Workflows/playwright-reinforcement.yml.md)
 - [Auto-GitHub-Workflows/pre-commit.yml.md](Auto-GitHub-Workflows/pre-commit.yml.md)
 - [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/sbom-and-signing.yml.md](Auto-GitHub-Workflows/sbom-and-signing.yml.md)
