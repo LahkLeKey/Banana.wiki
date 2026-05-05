@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/ai-contract-guard.yml -->
 <!-- source_commit: f4c10e0 -->
-<!-- synced_at_utc: 2026-05-05T12:34:01Z -->
+<!-- synced_at_utc: 2026-05-05T12:34:04Z -->
 
 name: AI Contract Guard
 
