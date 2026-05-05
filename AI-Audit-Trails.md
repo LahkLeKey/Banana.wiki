@@ -4,8 +4,8 @@ This section indexes pages generated or synced by automation for traceability an
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 Treat this wiki as a human-reference publication layer.
 
-- Source commit: 63ee744
-- Synced at (UTC): 2026-05-05T12:37:39Z
+- Source commit: 5d0fd7b
+- Synced at (UTC): 2026-05-05T13:05:34Z
 
 ## Primary Audit Pages
 
