@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/architecture/overview.md -->
-<!-- source_commit: eeef73e -->
-<!-- synced_at_utc: 2026-05-05T05:02:18Z -->
+<!-- source_commit: 382b4fb -->
+<!-- synced_at_utc: 2026-05-05T06:16:37Z -->
 
 <!-- breadcrumb: Architecture > Overview -->
 
