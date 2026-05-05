@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/vercel-deploy.yml -->
-<!-- source_commit: 043287e -->
-<!-- synced_at_utc: 2026-05-04T23:29:18Z -->
+<!-- source_commit: 91f9d16 -->
+<!-- synced_at_utc: 2026-05-05T00:07:18Z -->
 
 name: Vercel Deploy
 
@@ -46,7 +46,7 @@ jobs:
           VITE_BANANA_API_BASE_URL: ${{ secrets.VITE_BANANA_API_BASE_URL }}
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-        run: bun run build --cwd src/typescript/react
+        run: bun --cwd src/typescript/react run build
 
   deploy-production:
     name: Deploy to Vercel (Production)
