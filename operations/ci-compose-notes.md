@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/operations/ci-compose-notes.md -->
 <!-- source_commit: 7be200a -->
-<!-- synced_at_utc: 2026-05-05T12:26:13Z -->
+<!-- synced_at_utc: 2026-05-05T12:26:16Z -->
 
 <!-- breadcrumb: Operations > CI and Compose Notes -->
 
