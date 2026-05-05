@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/getting-started/how-a-request-works.md -->
-<!-- source_commit: 2be719c -->
-<!-- synced_at_utc: 2026-05-05T01:50:23Z -->
+<!-- source_commit: 4f77a8a -->
+<!-- synced_at_utc: 2026-05-05T02:24:58Z -->
 
 <!-- breadcrumb: Getting Started > How A Request Works -->
 
