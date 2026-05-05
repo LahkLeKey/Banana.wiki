@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/Home.md -->
-<!-- source_commit: d3b91a0 -->
-<!-- synced_at_utc: 2026-05-05T00:09:03Z -->
+<!-- source_commit: 7218221 -->
+<!-- synced_at_utc: 2026-05-05T00:23:12Z -->
 
 # Banana Wiki
 
@@ -111,6 +111,6 @@ Deployments, CI runbooks, compose profiles, WSL2 runtime channels, and triage gu
 - Canonical AI wiki source: .specify/wiki/human-reference
 - Wiki role: human-reference publication
 
-- Source commit: d3b91a0
-- Synced at (UTC): 2026-05-05T00:09:03Z
+- Source commit: 7218221
+- Synced at (UTC): 2026-05-05T00:23:12Z
 <!-- AUTO-SYNC-WIKI-NAV END -->
