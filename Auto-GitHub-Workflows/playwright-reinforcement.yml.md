@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/playwright-reinforcement.yml -->
-<!-- source_commit: f4c10e0 -->
-<!-- synced_at_utc: 2026-05-05T12:34:16Z -->
+<!-- source_commit: 63ee744 -->
+<!-- synced_at_utc: 2026-05-05T12:37:21Z -->
 
 name: Playwright Reinforcement Training Suites
 
@@ -90,8 +90,23 @@ jobs:
         env:
           BANANA_TRAINING_MODE: ${{ github.event.inputs.mode || 'mock' }}
         run: |
-          APPLY_INPUT="${{ github.event.inputs.apply || 'true' }}"
-          AUTO_TRAIN_INPUT="${{ github.event.inputs.auto_train || 'true' }}"
+          EVENT_NAME="${{ github.event_name }}"
+          APPLY_INPUT="${{ github.event.inputs.apply }}"
+          AUTO_TRAIN_INPUT="${{ github.event.inputs.auto_train }}"
+
+          # Push runs are dry by default; workflow_dispatch can opt into mutation.
+          if [[ "${EVENT_NAME}" != "workflow_dispatch" ]]; then
+            APPLY_INPUT="false"
+            AUTO_TRAIN_INPUT="false"
+          fi
+
+          if [[ -z "${APPLY_INPUT}" ]]; then
+            APPLY_INPUT="true"
+          fi
+
+          if [[ -z "${AUTO_TRAIN_INPUT}" ]]; then
+            AUTO_TRAIN_INPUT="true"
+          fi
 
           args=(
             --mode "${{ github.event.inputs.mode || 'mock' }}"

@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/orchestrate-neuro-git-event-training.yml -->
-<!-- source_commit: f4c10e0 -->
-<!-- synced_at_utc: 2026-05-05T12:34:16Z -->
+<!-- source_commit: 63ee744 -->
+<!-- synced_at_utc: 2026-05-05T12:37:21Z -->
 
 name: Orchestrate Neuro Git-Event Training
 
@@ -180,7 +180,8 @@ jobs:
           BANANA_NEURO_MODEL: ${{ matrix.model }}
         run: |
           python scripts/check-training-metrics-suspicion.py \
-            --artifacts-root artifacts/training
+            --artifacts-root artifacts/training \
+            --lanes "${BANANA_NEURO_MODEL}"
       - name: Upload neuro trace
         if: always()
         uses: actions/upload-artifact@v4
