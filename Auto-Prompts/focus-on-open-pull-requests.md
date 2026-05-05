@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/focus-on-open-pull-requests.prompt.md -->
-<!-- source_commit: 5d0fd7b -->
-<!-- synced_at_utc: 2026-05-05T13:06:35Z -->
+<!-- source_commit: b6128f0 -->
+<!-- synced_at_utc: 2026-05-05T13:06:55Z -->
 
 ---
 name: focus-on-open-pull-requests
