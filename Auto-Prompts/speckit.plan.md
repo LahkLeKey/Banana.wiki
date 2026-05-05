@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/speckit.plan.prompt.md -->
 <!-- source_commit: 91f9d16 -->
-<!-- synced_at_utc: 2026-05-05T00:07:22Z -->
+<!-- synced_at_utc: 2026-05-05T00:07:25Z -->
 
 ---
 name: speckit.plan
