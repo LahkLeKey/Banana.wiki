@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/helm-lint.yml -->
-<!-- source_commit: 4f77a8a -->
-<!-- synced_at_utc: 2026-05-05T02:25:02Z -->
+<!-- source_commit: eeef73e -->
+<!-- synced_at_utc: 2026-05-05T05:02:18Z -->
 
 name: Helm Lint
 
