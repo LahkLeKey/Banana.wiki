@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/data/migration-discipline.md -->
-<!-- source_commit: 382b4fb -->
-<!-- synced_at_utc: 2026-05-05T06:16:37Z -->
+<!-- source_commit: d793cd6 -->
+<!-- synced_at_utc: 2026-05-05T08:51:38Z -->
 
 <!-- breadcrumb: Data > Migration Discipline -->
 
