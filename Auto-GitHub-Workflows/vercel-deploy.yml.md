@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/vercel-deploy.yml -->
-<!-- source_commit: ce1e1fd -->
-<!-- synced_at_utc: 2026-05-06T12:09:26Z -->
+<!-- source_commit: 71b1347 -->
+<!-- synced_at_utc: 2026-05-06T12:48:20Z -->
 
 name: Vercel Deploy
 
@@ -34,6 +34,9 @@ jobs:
             fi
           done
           echo "All required env vars present."
+
+      - name: Dashboard copy policy check
+        run: bash scripts/check-dashboard-copy-policy.sh
 
       - name: Install shared UI deps
         run: bun install --cwd src/typescript/shared/ui
