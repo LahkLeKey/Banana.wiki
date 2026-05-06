@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/vault-smoke.yml -->
 <!-- source_commit: feeb5e2 -->
-<!-- synced_at_utc: 2026-05-06T00:05:02Z -->
+<!-- synced_at_utc: 2026-05-06T00:05:09Z -->
 
 name: Vault Smoke Test
 
