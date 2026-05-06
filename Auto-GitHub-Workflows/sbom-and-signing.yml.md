@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/sbom-and-signing.yml -->
-<!-- source_commit: 71b1347 -->
-<!-- synced_at_utc: 2026-05-06T12:48:20Z -->
+<!-- source_commit: 17aa4df -->
+<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
 
 name: SBOM Generation & Image Signing
 on:
