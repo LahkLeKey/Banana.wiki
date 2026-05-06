@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/debug-banana-mobile-runtime.prompt.md -->
 <!-- source_commit: 53ae181 -->
-<!-- synced_at_utc: 2026-05-06T00:12:03Z -->
+<!-- synced_at_utc: 2026-05-06T00:12:11Z -->
 
 ---
 name: debug-banana-mobile-runtime
