@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/drain-specs-memory-first.prompt.md -->
 <!-- source_commit: b179626 -->
-<!-- synced_at_utc: 2026-05-06T00:28:03Z -->
+<!-- synced_at_utc: 2026-05-06T00:28:06Z -->
 
 ---
 name: drain-specs-memory-first

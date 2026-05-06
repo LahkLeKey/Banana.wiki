@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/Home.md -->
 <!-- source_commit: b179626 -->
-<!-- synced_at_utc: 2026-05-06T00:28:03Z -->
+<!-- synced_at_utc: 2026-05-06T00:28:06Z -->
 
 # Banana Wiki
 
@@ -112,5 +112,5 @@ Deployments, CI runbooks, compose profiles, WSL2 runtime channels, and triage gu
 - Wiki role: human-reference publication
 
 - Source commit: b179626
-- Synced at (UTC): 2026-05-06T00:28:03Z
+- Synced at (UTC): 2026-05-06T00:28:06Z
 <!-- AUTO-SYNC-WIKI-NAV END -->
