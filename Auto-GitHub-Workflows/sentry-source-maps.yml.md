@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/sentry-source-maps.yml -->
 <!-- source_commit: 08a4b96 -->
-<!-- synced_at_utc: 2026-05-06T00:22:48Z -->
+<!-- synced_at_utc: 2026-05-06T00:22:58Z -->
 
 name: Sentry Source Maps
 on:

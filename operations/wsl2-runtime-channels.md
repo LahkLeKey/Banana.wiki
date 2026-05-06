@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/operations/wsl2-runtime-channels.md -->
 <!-- source_commit: 08a4b96 -->
-<!-- synced_at_utc: 2026-05-06T00:22:48Z -->
+<!-- synced_at_utc: 2026-05-06T00:22:58Z -->
 
 <!-- breadcrumb: Operations > WSL2 Runtime Channels -->
 
