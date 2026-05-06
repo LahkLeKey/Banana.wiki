@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/prompts/implement-banana-workflow-change.prompt.md -->
-<!-- source_commit: 168216c -->
-<!-- synced_at_utc: 2026-05-06T06:22:10Z -->
+<!-- source_commit: 3385166 -->
+<!-- synced_at_utc: 2026-05-06T08:57:39Z -->
 
 ---
 name: implement-banana-workflow-change
