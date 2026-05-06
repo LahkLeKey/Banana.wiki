@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/security/csp-and-headers.md -->
-<!-- source_commit: 3385166 -->
-<!-- synced_at_utc: 2026-05-06T08:57:39Z -->
+<!-- source_commit: ce1e1fd -->
+<!-- synced_at_utc: 2026-05-06T12:09:26Z -->
 
 <!-- breadcrumb: Security > CSP and Security Headers -->
 
