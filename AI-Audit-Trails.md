@@ -4,8 +4,8 @@ This section indexes pages generated or synced by automation for traceability an
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 Treat this wiki as a human-reference publication layer.
 
-- Source commit: 960172d
-- Synced at (UTC): 2026-05-05T18:01:01Z
+- Source commit: feeb5e2
+- Synced at (UTC): 2026-05-06T00:05:02Z
 
 ## Primary Audit Pages
 
@@ -28,6 +28,7 @@ Treat this wiki as a human-reference publication layer.
 - [Auto-GitHub-Workflows/container-multi-arch.yml.md](Auto-GitHub-Workflows/container-multi-arch.yml.md)
 - [Auto-GitHub-Workflows/copilot-review-triage.yml.md](Auto-GitHub-Workflows/copilot-review-triage.yml.md)
 - [Auto-GitHub-Workflows/ds-e2e-uat.yml.md](Auto-GitHub-Workflows/ds-e2e-uat.yml.md)
+- [Auto-GitHub-Workflows/grade-school-uat.yml.md](Auto-GitHub-Workflows/grade-school-uat.yml.md)
 - [Auto-GitHub-Workflows/helm-lint.yml.md](Auto-GitHub-Workflows/helm-lint.yml.md)
 - [Auto-GitHub-Workflows/load-testing.yml.md](Auto-GitHub-Workflows/load-testing.yml.md)
 - [Auto-GitHub-Workflows/migration-discipline.yml.md](Auto-GitHub-Workflows/migration-discipline.yml.md)
