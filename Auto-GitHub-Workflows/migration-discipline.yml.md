@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/migration-discipline.yml -->
-<!-- source_commit: 6956c97 -->
-<!-- synced_at_utc: 2026-05-07T06:26:02Z -->
+<!-- source_commit: d836f94 -->
+<!-- synced_at_utc: 2026-05-07T09:00:12Z -->
 
 name: migration-discipline
 
