@@ -4,8 +4,8 @@ This page is maintained by scripts/workflow-sync-wiki.sh.
 Canonical AI-consumable wiki content is stored in .specify/wiki/human-reference in the main repository.
 The wiki is a human-reference publication surface.
 
-- Source commit: 17aa4df
-- Synced at (UTC): 2026-05-06T18:01:26Z
+- Source commit: 2d1d6a9
+- Synced at (UTC): 2026-05-07T05:07:19Z
 
 ## Synced Pages
 
@@ -19,10 +19,9 @@ The wiki is a human-reference publication surface.
 - [Auto-GitHub-Workflows/ai-contract-guard.yml.md](Auto-GitHub-Workflows/ai-contract-guard.yml.md)
 - [Auto-GitHub-Workflows/api-deploy.yml.md](Auto-GitHub-Workflows/api-deploy.yml.md)
 - [Auto-GitHub-Workflows/backup-dr.yml.md](Auto-GitHub-Workflows/backup-dr.yml.md)
-- [Auto-GitHub-Workflows/batch5-ci.yml.md](Auto-GitHub-Workflows/batch5-ci.yml.md)
 - [Auto-GitHub-Workflows/compose-ci.yml.md](Auto-GitHub-Workflows/compose-ci.yml.md)
 - [Auto-GitHub-Workflows/container-multi-arch.yml.md](Auto-GitHub-Workflows/container-multi-arch.yml.md)
-- [Auto-GitHub-Workflows/copilot-review-triage.yml.md](Auto-GitHub-Workflows/copilot-review-triage.yml.md)
+- [Auto-GitHub-Workflows/deploy.yml.md](Auto-GitHub-Workflows/deploy.yml.md)
 - [Auto-GitHub-Workflows/ds-e2e-uat.yml.md](Auto-GitHub-Workflows/ds-e2e-uat.yml.md)
 - [Auto-GitHub-Workflows/grade-school-uat.yml.md](Auto-GitHub-Workflows/grade-school-uat.yml.md)
 - [Auto-GitHub-Workflows/helm-lint.yml.md](Auto-GitHub-Workflows/helm-lint.yml.md)
@@ -44,13 +43,11 @@ The wiki is a human-reference publication surface.
 - [Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md](Auto-GitHub-Workflows/orchestrate-triaged-item-pr.yml.md)
 - [Auto-GitHub-Workflows/playwright-reinforcement.yml.md](Auto-GitHub-Workflows/playwright-reinforcement.yml.md)
 - [Auto-GitHub-Workflows/pre-commit.yml.md](Auto-GitHub-Workflows/pre-commit.yml.md)
-- [Auto-GitHub-Workflows/require-human-approval.yml.md](Auto-GitHub-Workflows/require-human-approval.yml.md)
 - [Auto-GitHub-Workflows/sbom-and-signing.yml.md](Auto-GitHub-Workflows/sbom-and-signing.yml.md)
+- [Auto-GitHub-Workflows/scheduled.yml.md](Auto-GitHub-Workflows/scheduled.yml.md)
 - [Auto-GitHub-Workflows/screenshot-ci.yml.md](Auto-GitHub-Workflows/screenshot-ci.yml.md)
 - [Auto-GitHub-Workflows/secrets-rotation-reminder.yml.md](Auto-GitHub-Workflows/secrets-rotation-reminder.yml.md)
 - [Auto-GitHub-Workflows/sentry-source-maps.yml.md](Auto-GitHub-Workflows/sentry-source-maps.yml.md)
-- [Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md](Auto-GitHub-Workflows/spec-054-068-069-audit-streaming.yml.md)
-- [Auto-GitHub-Workflows/spec-076-078-080-097.yml.md](Auto-GitHub-Workflows/spec-076-078-080-097.yml.md)
 - [Auto-GitHub-Workflows/storybook-deploy.yml.md](Auto-GitHub-Workflows/storybook-deploy.yml.md)
 - [Auto-GitHub-Workflows/synthetic-monitoring.yml.md](Auto-GitHub-Workflows/synthetic-monitoring.yml.md)
 - [Auto-GitHub-Workflows/train-joint-pipeline.yml.md](Auto-GitHub-Workflows/train-joint-pipeline.yml.md)

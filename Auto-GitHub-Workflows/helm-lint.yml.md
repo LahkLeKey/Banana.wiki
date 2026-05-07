@@ -1,18 +1,12 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/helm-lint.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: Helm Lint
 
 on:
-  push:
-    paths:
-      - 'helm/**'
-  pull_request:
-    paths:
-      - 'helm/**'
-
+  workflow_call: {}
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -28,6 +22,9 @@ jobs:
 
       - name: Add Bitnami repo
         run: helm repo add bitnami https://charts.bitnami.com/bitnami && helm repo update
+
+      - name: Build chart dependencies
+        run: helm dependency build helm/banana
 
       - name: Lint chart
         run: helm lint helm/banana --strict

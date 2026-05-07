@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/grade-school-uat.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: Grade School UAT
 
@@ -11,43 +11,7 @@ permissions:
   pull-requests: write
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "src/typescript/react/src/pages/BananaAIPage.tsx"
-      - "src/typescript/react/src/pages/QuizQaPage.tsx"
-      - "src/typescript/react/grade-school-uat.config.ts"
-      - "tests/e2e/playwright/specs/grade-school-quiz-qa.spec.ts"
-      - "scripts/quiz-model-benchmark-gate.ts"
-      - "scripts/quiz-benchmark-trend-gate.ts"
-      - "src/typescript/react/package.json"
-      - ".github/workflows/grade-school-uat.yml"
-  push:
-    branches: [main]
-    paths:
-      - "src/typescript/react/src/pages/BananaAIPage.tsx"
-      - "src/typescript/react/src/pages/QuizQaPage.tsx"
-      - "src/typescript/react/grade-school-uat.config.ts"
-      - "tests/e2e/playwright/specs/grade-school-quiz-qa.spec.ts"
-      - "scripts/quiz-model-benchmark-gate.ts"
-      - "scripts/quiz-benchmark-trend-gate.ts"
-      - "src/typescript/react/package.json"
-      - ".github/workflows/grade-school-uat.yml"
-  workflow_dispatch:
-    inputs:
-      base_url:
-        description: "Override target URL (default: https://banana.engineer)"
-        required: false
-        default: "https://banana.engineer"
-      gate_mode:
-        description: "Gate behavior: enforce fails the job, observe records warnings only"
-        required: false
-        default: "enforce"
-        type: choice
-        options:
-          - enforce
-          - observe
-
+  workflow_call: {}
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 

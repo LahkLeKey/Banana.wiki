@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/screenshot-ci.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: Screenshot Suite
 
@@ -9,11 +9,7 @@ name: Screenshot Suite
 # commits the PNGs to docs/screenshots/, then updates the README gallery.
 # Non-main pushes and PRs skip this workflow intentionally.
 on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
-
+  workflow_call: {}
 env:
   PLAYWRIGHT_BASE_URL: "http://localhost:5173"
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"

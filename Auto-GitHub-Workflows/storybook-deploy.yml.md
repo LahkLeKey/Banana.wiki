@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/storybook-deploy.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: Storybook Deploy
 
@@ -10,22 +10,7 @@ env:
   STORYBOOK_CUSTOM_DOMAIN: storybook.banana.engineer
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/storybook-deploy.yml"
-      - "src/typescript/react/**"
-      - "src/typescript/shared/ui/**"
-  pull_request:
-    branches:
-      - main
-    paths:
-      - "src/typescript/react/**"
-      - "src/typescript/shared/ui/**"
-      - ".github/workflows/storybook-deploy.yml"
-
-# Allow only one concurrent deploy, skipping runs queued between the run in-progress and latest queued.
+  workflow_call: {}
 concurrency:
   group: "pages-${{ github.ref }}"
   cancel-in-progress: false

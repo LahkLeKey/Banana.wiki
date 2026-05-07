@@ -1,16 +1,12 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/secrets-rotation-reminder.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: Secrets Rotation Reminder
 
 on:
-  schedule:
-    # First Monday of each quarter: Jan, Apr, Jul, Oct
-    - cron: "0 9 1-7 1,4,7,10 1"
-  workflow_dispatch:
-
+  workflow_call: {}
 jobs:
   rotation-reminder:
     runs-on: ubuntu-latest

@@ -1,15 +1,11 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/mutation-testing.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: Mutation Testing
 on:
-  push:
-    branches: [main]
-    paths: ['src/typescript/api/src/**', 'src/c-sharp/asp.net/**', 'tests/**']
-  workflow_dispatch:
-
+  workflow_call: {}
 jobs:
   stryker-ts:
     name: Stryker (TypeScript API)

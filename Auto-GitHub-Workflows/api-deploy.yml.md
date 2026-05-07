@@ -1,17 +1,12 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/api-deploy.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: API Deploy
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "src/typescript/api/**"
-      - ".github/workflows/api-deploy.yml"
-
+  workflow_call: {}
 jobs:
   migrate-and-deploy:
     runs-on: ubuntu-latest

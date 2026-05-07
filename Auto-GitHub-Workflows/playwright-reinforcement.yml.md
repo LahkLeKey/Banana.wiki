@@ -1,40 +1,12 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/playwright-reinforcement.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: Playwright Reinforcement Training Suites
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "data/banana/corpus.json"
-      - "data/not-banana/corpus.json"
-      - "data/ripeness/corpus.json"
-      - "tests/e2e/playwright/specs/*-reinforcement.spec.ts"
-      - "tests/e2e/playwright/helpers/training-feedback.ts"
-      - "scripts/run-playwright-training-suites.sh"
-      - ".github/workflows/playwright-reinforcement.yml"
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: "Training mode: mock (default) or live"
-        required: false
-        default: "mock"
-      suite:
-        description: "Which suite to run: banana, ripeness, or all"
-        required: false
-        default: "all"
-      apply:
-        description: "Apply feedback entries into corpus after suites"
-        required: false
-        default: "true"
-      auto_train:
-        description: "Run model training after apply"
-        required: false
-        default: "true"
-
+  workflow_call: {}
 permissions:
   contents: read
   actions: write

@@ -1,21 +1,12 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/open-cwv-regression-issue.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: Open CWV Regression Issue
 
 on:
-  workflow_dispatch:
-    inputs:
-      metric:
-        description: "Metric that regressed (e.g. LCP)"
-        required: true
-        default: "LCP"
-      value:
-        description: "Observed P75 value (e.g. 3.8s)"
-        required: true
-
+  workflow_call: {}
 jobs:
   open-issue:
     runs-on: ubuntu-latest

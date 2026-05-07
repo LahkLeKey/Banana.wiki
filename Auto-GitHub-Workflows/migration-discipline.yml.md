@@ -1,17 +1,12 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/migration-discipline.yml -->
-<!-- source_commit: 17aa4df -->
-<!-- synced_at_utc: 2026-05-06T18:01:26Z -->
+<!-- source_commit: 2d1d6a9 -->
+<!-- synced_at_utc: 2026-05-07T05:07:19Z -->
 
 name: migration-discipline
 
 on:
-  pull_request:
-    paths:
-      - 'src/typescript/api/prisma/schema.prisma'
-      - 'src/typescript/api/prisma/migrations/**'
-      - 'src/c-sharp/asp.net/Migrations/**'
-
+  workflow_call: {}
 permissions:
   contents: read
 
