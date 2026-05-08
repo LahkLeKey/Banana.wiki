@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/data/coverage-exceptions.md -->
-<!-- source_commit: 0314840 -->
-<!-- synced_at_utc: 2026-05-08T04:59:56Z -->
+<!-- source_commit: 378da7d -->
+<!-- synced_at_utc: 2026-05-08T06:09:56Z -->
 
 <!-- breadcrumb: Data > Coverage Exceptions -->
 
