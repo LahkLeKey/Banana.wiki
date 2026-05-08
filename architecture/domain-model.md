@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/architecture/domain-model.md -->
-<!-- source_commit: d836f94 -->
-<!-- synced_at_utc: 2026-05-08T08:38:42Z -->
+<!-- source_commit: 938a85e -->
+<!-- synced_at_utc: 2026-05-08T11:56:56Z -->
 
 <!-- breadcrumb: Architecture > Domain Model -->
 

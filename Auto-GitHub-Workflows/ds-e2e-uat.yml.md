@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/workflows/ds-e2e-uat.yml -->
-<!-- source_commit: d836f94 -->
-<!-- synced_at_utc: 2026-05-08T08:38:42Z -->
+<!-- source_commit: 938a85e -->
+<!-- synced_at_utc: 2026-05-08T11:56:56Z -->
 
 name: DS Pyodide E2E (UAT)
 
