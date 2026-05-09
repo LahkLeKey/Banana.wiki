@@ -1,12 +1,12 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .specify/wiki/human-reference/operations/spec-drain-operations.md -->
-<!-- source_commit: 4fe0c4f -->
-<!-- synced_at_utc: 2026-05-08T17:56:22Z -->
+<!-- source_commit: 700f9c2 -->
+<!-- synced_at_utc: 2026-05-09T19:38:19Z -->
 
 # Spec-Drain Operations Runbook
 
-**Updated**: 2026-05-02  
-**Type**: Infrastructure Automation Documentation  
+**Updated**: 2026-05-02
+**Type**: Infrastructure Automation Documentation
 **Audience**: DevOps, Platform Engineers, Automation Operators
 
 ## Quick Start

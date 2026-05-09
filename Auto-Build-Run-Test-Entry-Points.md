@@ -1,7 +1,7 @@
 <!-- AUTO-SYNCED FILE: DO NOT EDIT IN WIKI REPO -->
 <!-- source: .github/skills/banana-build-and-run/entry-points.md -->
-<!-- source_commit: 4fe0c4f -->
-<!-- synced_at_utc: 2026-05-08T17:56:22Z -->
+<!-- source_commit: 700f9c2 -->
+<!-- synced_at_utc: 2026-05-09T19:38:19Z -->
 
 # Build And Run Entry Points
 
@@ -75,7 +75,6 @@
 - Incremental SDLC orchestration script: `bash scripts/workflow-orchestrate-sdlc.sh`
 - Local SDLC dry-run script: `bash scripts/workflow-local-orchestrate-sdlc.sh`
 - Full SDLC orchestration workflow: `.github/workflows/orchestrate-banana-sdlc.yml`
-- Autonomous bounded self-training workflow: `.github/workflows/orchestrate-autonomous-self-training-cycle.yml`
 - CI multi-release build input: `release_matrix_json` (workflow dispatch) to build multiple model releases in one run.
 - CI repository persistence input: `persist_registry_history=true` to create a registry-history pull request containing snapshot bundles at `registry_history_path`.
 - CI repository persistence PR controls: `registry_history_pr_base_branch`, `registry_history_open_draft_pr`, `registry_history_pr_labels`, and `registry_history_pr_reviewers`.
