@@ -53,6 +53,6 @@ Use these pages for repeatable operations, deployment, and incident handling.
 - Canonical AI wiki source: .specify/wiki/human-reference
 - Wiki role: human-reference publication
 
-- Source commit: 700f9c2
-- Synced at (UTC): 2026-05-09T19:38:19Z
+- Source commit: 1e067f1
+- Synced at (UTC): 2026-05-16T07:23:42Z
 <!-- AUTO-SYNC-WIKI-NAV END -->
